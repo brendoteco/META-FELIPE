@@ -1,266 +1,702 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Meta Felipe — Uber</title><meta name="theme-color" content="#0b6e4f"><link rel="icon" type="image/png" href="data:image/png;base64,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"><link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>Meta Felipe — Uber</title><meta name="theme-color" content="#0b6e4f">
+<link rel="icon" type="image/png" href="data:image/png;base64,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"><link rel="apple-touch-icon" href="data:image/png;base64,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">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef6f2;color:#12352a}
-header{background:linear-gradient(135deg,#0b6e4f,#0a4d37);color:#fff;padding:18px 16px 14px;position:sticky;top:0;z-index:5}h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.92;font-size:14px}
-.nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#0a4d37;position:sticky;top:73px;z-index:4;scrollbar-width:none}.nav a{flex:0 0 auto;color:#fff;text-decoration:none;background:#ffffff22;padding:8px 13px;border-radius:99px;font-weight:700;font-size:14px}
-main{max-width:760px;margin:auto;padding:12px 12px 104px}section{scroll-margin-top:122px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px #0001;margin-bottom:12px}h2{margin:4px 0 10px;font-size:19px}.big{font-size:26px;font-weight:800}.lab{font-size:13px;color:#5b7268}.sub{font-size:13px;color:#5b7268}
+header{background:linear-gradient(135deg,#0b6e4f,#0a4d37);color:#fff;padding:18px 16px 14px;position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
+main{max-width:760px;margin:auto;padding:12px 12px 104px}html{scroll-behavior:smooth}section{scroll-margin-top:118px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px #0001;margin-bottom:12px}.big{font-size:26px;font-weight:800}.lab{font-size:13px;color:#5b7268}
 .bar{height:14px;background:#dcebe3;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#f59e0b);border-radius:99px;transition:width .4s}
 button{border:0;border-radius:12px;padding:12px 14px;font-size:16px;font-weight:700;cursor:pointer;background:#0b6e4f;color:#fff}button.sec{background:#e2efe8;color:#0b4d37}button.gasto{background:#b45309}button.warn{background:#b91c1c}button:active{transform:scale(.98)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.item{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #e5efe9}.item:last-child{border:0}.info{flex:1;min-width:0}.val{font-weight:800;white-space:nowrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.debt{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #e5efe9}.debt:last-child{border:0}
+.debt .info{flex:1;min-width:0}.debt b{font-size:16px}.sub{font-size:13px;color:#5b7268}.val{font-weight:800;white-space:nowrap}
 .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700;background:#e2efe8}.pill.red{background:#fee2e2;color:#991b1b}.pill.amber{background:#fef3c7;color:#92400e}.pill.green{background:#dcfce7;color:#166534}
-input,select{width:100%;padding:12px;border:1.5px solid #bcd4c7;border-radius:12px;font-size:16px;background:#fff}
-.modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:20}.modal.open{display:flex}.sheet{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px;max-height:92vh;overflow:auto}.sheet label{font-size:13px;font-weight:700;display:block;margin:12px 0 4px}
-.fab{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dcebe3;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 -4px 18px #0002}.fab button{padding:11px 2px;font-size:15px;line-height:1.15}.fab button span{display:block;font-size:20px}
-details.card summary{cursor:pointer;font-size:19px;font-weight:800;list-style:none}details.card summary::-webkit-details-marker{display:none}.hist{font-size:14px;padding:8px 0;border-bottom:1px solid #eef3f0;display:flex;justify-content:space-between;gap:8px}
+h2{margin:4px 0 10px;font-size:19px}input,select{width:100%;padding:12px;border:1.5px solid #bcd4c7;border-radius:12px;font-size:16px;background:#fff}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:20}.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px;max-height:92vh;overflow:auto}.sheet label{font-size:13px;font-weight:700;display:block;margin:12px 0 4px}
+.fab{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dcebe3;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 -4px 18px #0002}.fab button{padding:11px 2px;font-size:14px;line-height:1.15}.fab button span{display:block;font-size:20px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#0a4d37;position:sticky;top:73px;z-index:4;scrollbar-width:none}.nav a{flex:0 0 auto;color:#fff;text-decoration:none;background:#ffffff22;padding:8px 13px;border-radius:99px;font-weight:700;font-size:14px}
+details.card summary{cursor:pointer;font-size:19px;font-weight:800;list-style:none}details.card summary::-webkit-details-marker{display:none}details.card summary:after{content:' ›';color:#0b6e4f}details.card[open] summary:after{content:' ⌄'}details.card summary+*{margin-top:10px}
+.debt button{padding:11px 13px}.debt .sec{padding:11px}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.big{font-size:21px}.card{padding:13px}.debt{gap:7px}.val{font-size:15px}h1{font-size:22px}header{padding:13px 16px 10px}.nav{top:66px}}
+.histfilt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.histfilt button{flex:1;padding:11px 6px}.histfilt button.on{background:#b45309;color:#fff;box-shadow:inset 0 0 0 2px #7c2d12}.histdia{margin-top:14px;padding:10px 12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px}.histdia .hist:last-child{border-bottom:0}.hist{font-size:14px;padding:8px 0;border-bottom:1px solid #eef3f0;display:flex;justify-content:space-between;gap:8px}
+.saldoLinha{align-items:center}.saldoNome{flex:1;min-width:92px}.saldoVal{text-align:right}.saldoLinha button{flex:0 0 auto;padding:11px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#12352a;color:#fff;padding:12px 18px;border-radius:99px;display:none;z-index:30;font-weight:700;max-width:92vw;text-align:center}
-@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.big{font-size:21px}h1{font-size:22px}header{padding:13px 16px 10px}.nav{top:66px}}
+.parcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}.parcgrid button{padding:13px 4px;font-size:17px}.parcgrid button.on{background:#0b6e4f;color:#fff;box-shadow:inset 0 0 0 2px #083f2e}.autoVenc{background:#e2efe8;border-radius:12px;padding:11px 12px;margin-top:12px;font-size:14px}
 @media(min-width:640px){.modal{align-items:center}.sheet{border-radius:20px}}
 </style></head><body>
 <header><h1>🎯 Meta Felipe</h1><p>Felipe • Uber • <span id="sync">sincronizando…</span></p></header>
-<nav class="nav"><a href="#hoje">📅 Hoje</a><a href="#saldosCard">🏦 Saldos</a><a href="#vencimentos">🔥 Vencimentos</a><a href="#contasCard">🏠 Contas</a><a href="#historicoCard">🧾 Histórico</a></nav>
+<nav class="nav"><a href="#hoje">📅 Hoje</a><a href="#saldosCard">🏦 Saldos</a><a href="#vencimentos">🔥 Vencimentos</a><a href="#contasCard">🏠 Contas</a><a href="#dividasCard">💳 Dívidas</a><a href="#historicoCard">🧾 Histórico</a></nav>
 <main>
-<section id="saldosCard" class="card"><h2>🏦 Saldos</h2><div id="saldos"></div>
-<div class="row" style="margin-top:8px"><button class="sec" onclick="abrirSaldo()">➕ Nova conta / saldo</button></div></section>
+<section id="saldosCard" class="card"><h2>🏦 Saldos em banco</h2><div id="saldos"></div></section>
 <div class="grid" id="resumo"></div>
-<section id="hoje" class="card"><h2>📅 Meta do Uber</h2><div id="metaHoje"></div>
-<p class="sub">Lançar é nos botões de baixo: 🚗 Uber quando ganhar e 💸 Gasto quando gastar. Pagou uma conta? Toque em Pagar no vencimento e escolha de onde saiu.</p></section>
-<section id="contasCard" class="card"><h2>🏠 Contas do Felipe</h2><div id="contas"></div>
+<section id="hoje" class="card"><h2>📅 Meta de hoje</h2><div id="metaHoje"></div>
+<p class="sub">Lançar é nos botões de baixo: 🚗 Uber, 💼 Outro ganho, 💸 Gasto e 🛒 Compra. Cartões, dívidas e crédito livre começam vazios — toque em ✏️/➕ e digite os seus.</p></section>
+<div class="card"><h2>🏁 Previsão pra terminar de pagar</h2><div id="previsao"></div></div>
+<section id="contasCard" class="card"><h2>🏠 Contas — casa + carro</h2><div id="contas"></div>
 <div class="row" style="margin-top:8px"><button class="sec" onclick="abrirConta()">➕ Nova conta</button></div>
-<p class="sub">Água está sem dia de vencimento e o carro alugado sem dia da semana — toque em ✏️ e escolha quando souber. Os dois já entram na meta diária/semanal, mas só aparecem nos vencimentos depois de escolher o dia.</p></section>
+<p class="sub">Aluguel, luz, água e internet todo mês + carro toda semana: toque em ✏️ pra editar valor e dia — entra sozinho nos vencimentos e na meta, e renova sozinho. Água (sem dia) e carro (sem dia da semana) já entram na meta; escolha o dia no ✏️ pra aparecerem nos vencimentos.</p></section>
 <section id="vencimentos" class="card"><h2>🔥 Próximos vencimentos</h2><div id="proximos"></div></section>
+<details class="card"><summary>📊 Por mês</summary><div id="meses"></div></details>
+<section id="dividasCard" class="card"><h2>💳 Todas as dívidas</h2>
+<div class="row"><select id="filtro" onchange="render()"><option value="">Todas</option><option>Felipe</option></select>
+<button class="sec" onclick="abrirDivida()">➕ Nova dívida</button></div><div id="lista"></div></section>
 <details id="historicoCard" class="card"><summary>🧾 Histórico</summary><div id="historico"></div></details>
 </main>
-<div class="fab"><button onclick="abrirGanho()"><span>🚗</span>Uber</button><button class="gasto" onclick="abrirGasto()"><span>💸</span>Gasto</button></div>
+<div class="fab"><button onclick="abrirGanho('uber')"><span>🚗</span>Uber</button><button onclick="abrirGanho('outro')"><span>💼</span>Outro ganho</button><button class="gasto" onclick="abrirGasto()" aria-label="Gastos diários do Felipe"><span>💸</span>Gasto</button><button class="sec" onclick="abrirCompra()"><span>🛒</span>Compra</button></div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div><div id="toast"></div>
 <script>
-(function(){try{var K='guardiao_meta-felipe_';window.addEventListener('error',function(e){try{var t=+localStorage.getItem(K+'t')||0;fetch('https://pizza-perfect-de5ba-default-rtdb.firebaseio.com/erros/meta-felipe/'+Date.now()+'.json',{method:'PUT',body:JSON.stringify({m:String(e.message||'').slice(0,200),d:new Date().toISOString()})}).catch(function(){});if(Date.now()-t>600000){localStorage.setItem(K+'t',Date.now());location.reload()}}catch(_){}})}catch(_){}})();
+(function(){try{var K='guardiao_meta-felipe_';window.addEventListener('error',function(e){try{var n=+localStorage.getItem(K+'n')||0,t=+localStorage.getItem(K+'t')||0;fetch('https://pizza-perfect-de5ba-default-rtdb.firebaseio.com/erros/meta-felipe/'+Date.now()+'.json',{method:'PUT',body:JSON.stringify({m:String(e.message||'').slice(0,200),d:new Date().toISOString()})}).catch(function(){});if(Date.now()-t>600000&&n<1){localStorage.setItem(K+'n',n+1);localStorage.setItem(K+'t',Date.now());location.reload()}}catch(_){}})}catch(_){}})();
 const DB='https://pizza-perfect-de5ba-default-rtdb.firebaseio.com/metaFelipe/estado.json';
-const LS='metaFelipe_v1',LS_SYNC='metaFelipe_sync_v1';
-let seq=0;const id=()=>'f'+(++seq)+'_'+Math.random().toString(36).slice(2,7);
-function inicial(){return{atualizado:Date.now(),rev:0,excluidos:{},lancamentos:[],pagamentos:{},
-contas:[
-{id:'conta_aluguel',nome:'🏠 Aluguel da casa',valor:800,tipo:'mensal',dia:15,ativa:true,_ts:1},
-{id:'conta_carro',nome:'🚗 Carro alugado',valor:600,tipo:'semanal',diaSemana:null,ativa:true,_ts:1},
-{id:'conta_luz',nome:'💡 Conta de luz',valor:200,tipo:'mensal',dia:17,ativa:true,_ts:1},
-{id:'conta_agua',nome:'💧 Água',valor:100,tipo:'mensal',dia:null,ativa:true,_ts:1},
-{id:'conta_internet',nome:'🌐 Internet',valor:129,tipo:'mensal',dia:20,ativa:true,_ts:1}],
-saldos:[{id:'saldo_dinheiro',n:'💵 Dinheiro',s:0,_ts:1},{id:'saldo_conta',n:'🏦 Conta no banco',s:0,_ts:1}]}}
-let S;try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}
-if(!S||!Array.isArray(S.contas))S=inicial();
+const LS='metaFelipe_v1';
+let seq=0;const id=()=>'d'+(++seq)+'_'+Math.random().toString(36).slice(2,7);
+function D(pessoa,banco,venc,valor,obs){return{id:id(),pessoa,banco,venc,valor,pago:0,obs:obs||''}}
+function inicial(){seq=0;return{atualizado:Date.now(),rev:0,excluidos:{},ganhos:[],dividas:[],contas:[
+{id:'conta_felipe_aluguel',grupo:'Casa',nome:'Aluguel da casa',valor:800,freq:'mensal',dia:15,diaSemana:null,ativa:true},
+{id:'conta_felipe_carro',grupo:'Carro',nome:'Carro alugado',valor:600,freq:'semanal',dia:null,diaSemana:null,ativa:true},
+{id:'conta_felipe_luz',grupo:'Casa',nome:'Conta de luz',valor:200,freq:'mensal',dia:17,diaSemana:null,ativa:true},
+{id:'conta_felipe_agua',grupo:'Casa',nome:'Água',valor:100,freq:'mensal',dia:null,diaSemana:null,ativa:true},
+{id:'conta_felipe_internet',grupo:'Casa',nome:'Internet',valor:129,freq:'mensal',dia:20,diaSemana:null,ativa:true}
+],saldos:[
+{n:'Felipe • Nubank',s:0,c:null},{n:'Felipe • Neon',s:0,c:null},
+{n:'Felipe • BV',s:0,c:null},{n:'Felipe • Itaú',s:0,c:null},{n:'Felipe • Magalu',s:0,c:null},
+{n:'💵 Dinheiro',s:0,c:null}]}}
+/* versão anterior do META-FELIPE (lancamentos/tipo) vira o formato completo sem perder nada */
+function normalizarEstado(e){if(!e||typeof e!=='object')return inicial();
+ if(!Array.isArray(e.dividas))e.dividas=[];
+ if(!Array.isArray(e.ganhos))e.ganhos=(e.lancamentos||[]).map(g=>({id:g.id||id(),tipo:g.tipo==='uber'?'uber':g.tipo==='gasto'?'gasto':g.tipo==='pagamento'?'pagamento':'outro',pessoa:'Felipe',forma:g.forma,valor:g.valor||0,data:g.data,ts:g.ts,obs:g.obs||''}));
+ delete e.lancamentos;delete e.pagamentos;
+ if(!Array.isArray(e.contas)||!e.contas.length)e.contas=inicial().contas;
+ e.contas=e.contas.map(c=>({id:c.id,grupo:c.grupo||'Casa',nome:c.nome,valor:c.valor||0,
+  freq:c.freq||(c.tipo==='semanal'?'semanal':'mensal'),dia:c.dia??null,diaSemana:c.diaSemana??null,
+  ativa:c.ativa!==false,_ts:c._ts}));
+ if(!Array.isArray(e.saldos))e.saldos=[];
+ e.saldos=e.saldos.map(x=>({n:x.n,s:x.s||0,c:x.c??null,_ts:x._ts}));
+ if(!e.excluidos||typeof e.excluidos!=='object')e.excluidos={};
+ return e}
+let S,tinhaLocal=false;try{const bruto=localStorage.getItem(LS);if(bruto){S=normalizarEstado(JSON.parse(bruto));tinhaLocal=true}}catch(e){}
+if(!S||!S.dividas)S=inicial();S=normalizarEstado(S)
+function garantirSaldos(){if(!Array.isArray(S.saldos))S.saldos=inicial().saldos;inicial().saldos.forEach((padrao,i)=>{if(!S.saldos.some(x=>x.n===padrao.n))S.saldos.splice(Math.min(i,S.saldos.length),0,Object.assign({},padrao))})}garantirSaldos();
 const R$=v=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const pad=n=>String(n).padStart(2,'0');
-const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const hoje=()=>iso(new Date());
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmtD=s=>s?s.split('-').reverse().join('/'):'—';
-const fmtHora=g=>{const ts=g&&Number(g.ts);if(!ts)return'horário não registrado';const d=new Date(ts);return isNaN(d)?'horário não registrado':'🕐 '+pad(d.getHours())+':'+pad(d.getMinutes())};
+/* horário do lançamento: só do ts que já existe; antigo sem ts não ganha horário inventado */
+const fmtHora=g=>{const ts=g&&Number(g.ts);if(!ts||ts<=0)return'horário não registrado';
+ const d=new Date(ts);if(isNaN(d))return'horário não registrado';
+ return'🕐 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const falta=d=>Math.max(0,d.valor-(d.pago||0));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const num=v=>{const n=parseFloat(String(v??'').replace(/\./g,'').replace(',','.'));return isNaN(n)?null:n};
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
-/* sincronização isolada: metaFelipe/estado — nada mistura com o META-DIVIDAS */
+/* ===== sincronização em tempo real entre celulares =====
+   Antes: só puxava a cada 30s (celular em segundo plano nem isso), sem reenvio
+   se o envio falhasse, e quem salvava por último com a tela velha apagava a
+   configuração feita no outro celular. Agora: stream ao vivo do Firebase +
+   revisão (rev) + mescla por item + reenvio automático até confirmar. */
+const LS_SYNC='metaFelipe_sync_v1';
 let syncMeta={dev:'',baseRev:null,pendente:false};
 try{syncMeta=Object.assign(syncMeta,JSON.parse(localStorage.getItem(LS_SYNC))||{})}catch(e){}
-if(!syncMeta.dev)syncMeta.dev='cel'+Math.random().toString(36).slice(2,10);
-function gravarMeta(){try{localStorage.setItem(LS_SYNC,JSON.stringify(syncMeta))}catch(e){}}
+function gravarSyncMeta(){try{localStorage.setItem(LS_SYNC,JSON.stringify(syncMeta))}catch(e){}}
+if(!syncMeta.dev){syncMeta.dev='cel'+Math.random().toString(36).slice(2,10);gravarSyncMeta()}
 function gravarLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
-function syncTxt(t){const el=document.getElementById('sync');if(el)el.textContent=t}
-function mesclar(local,nuvem){
+function tocar(o){if(o)o._ts=Date.now();return o}
+function marcarExcluido(idItem){if(!S.excluidos||typeof S.excluidos!=='object')S.excluidos={};S.excluidos[idItem]=Date.now()}
+function syncOk(ok=true,txt){const el=document.getElementById('sync');
+ if(el)el.textContent=txt||(ok?'sincronizado ✓':'salvo neste celular — envia sozinho quando voltar a internet')}
+function horaAgora(){return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+/* mescla: nada que foi configurado/lançado num celular some por causa do outro */
+function escolherItem(local,nuvem,tipo){
+ if(!local)return nuvem;if(!nuvem)return local;
+ const tl=local._ts||0,tn=nuvem._ts||0;
+ if(tl!==tn)return tl>tn?local:nuvem;
+ if(tipo==='conta'){const cl=(local.valor>0&&local.dia)?1:0,cn=(nuvem.valor>0&&nuvem.dia)?1:0;
+  if(cl!==cn)return cl>cn?local:nuvem}
+ if(tipo==='divida'&&(local.pago||0)!==(nuvem.pago||0))return (local.pago||0)>(nuvem.pago||0)?local:nuvem;
+ if(tipo==='saldo'){const cl=local.c!=null?1:0,cn=nuvem.c!=null?1:0;if(cl!==cn)return cl>cn?local:nuvem}
+ return nuvem}
+function mesclarEstados(local,nuvem){
  const out=Object.assign({},nuvem,local);
  out.excluidos=Object.assign({},nuvem.excluidos||{},local.excluidos||{});
- out.pagamentos=Object.assign({},nuvem.pagamentos||{},local.pagamentos||{});
- ['contas','saldos','lancamentos'].forEach(k=>{
-  const mapa={};(nuvem[k]||[]).forEach(x=>{if(x&&x.id)mapa[x.id]=x});
-  (local[k]||[]).forEach(x=>{if(!x||!x.id)return;const n=mapa[x.id];
-   if(!n||(x._ts||0)>=(n._ts||0))mapa[x.id]=x});
-  out[k]=Object.values(mapa).filter(x=>!out.excluidos[x.id])});
- out.rev=Math.max(local.rev||0,nuvem.rev||0);return out}
-let enviando=false,timerEnvio=null;
-function salvar(){S.atualizado=Date.now();S.rev=(S.rev||0)+1;gravarLocal();render();
- syncMeta.pendente=true;gravarMeta();syncTxt('salvando…');
- clearTimeout(timerEnvio);timerEnvio=setTimeout(enviar,400)}
-async function enviar(){if(enviando)return;enviando=true;
- try{const r=await fetch(DB,{method:'PUT',body:JSON.stringify(S)});
-  if(!r.ok)throw new Error(r.status);
-  syncMeta.pendente=false;syncMeta.baseRev=S.rev;gravarMeta();
-  syncTxt('sincronizado ✓ '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}
- catch(e){syncTxt('salvo neste celular — envia sozinho quando voltar a internet');
-  setTimeout(()=>{enviando=false;if(syncMeta.pendente)enviar()},15000);return}
- enviando=false}
-async function puxar(){try{const r=await fetch(DB+'?t='+Date.now());if(!r.ok)return;
- const nuvem=await r.json();
- if(!nuvem||!Array.isArray(nuvem.contas)){if(syncMeta.pendente||syncMeta.baseRev===null)enviar();return}
- const antes=JSON.stringify(S);S=mesclar(S,nuvem);gravarLocal();
- if(JSON.stringify(S)!==antes)render();
- if(syncMeta.pendente)enviar();else syncTxt('sincronizado ✓')}catch(e){}}
-try{const es=new EventSource(DB);
- es.addEventListener('put',e=>{try{const d=JSON.parse(e.data);
-  if(d&&d.path==='/'&&d.data&&Array.isArray(d.data.contas)){
-   const antes=JSON.stringify(S);S=mesclar(S,d.data);gravarLocal();
-   if(JSON.stringify(S)!==antes&&!document.getElementById('modal').classList.contains('open'))render();
-   if(!syncMeta.pendente)syncTxt('sincronizado ✓')}}catch(_){}});
- es.onerror=()=>{}}catch(e){}
-setInterval(puxar,15000);
-['focus','online','pageshow'].forEach(ev=>window.addEventListener(ev,()=>{puxar();if(syncMeta.pendente)enviar()}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){puxar();if(syncMeta.pendente)enviar()}});
-/* contas e vencimentos */
-const DIAS_SEMANA=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
-function ocorrencias(c){
- if(!c.ativa||!(c.valor>0))return[];
- const out=[],agora=new Date();agora.setHours(0,0,0,0);
- if(c.tipo==='semanal'){
-  if(c.diaSemana==null)return[];
-  const d=new Date(agora);let dif=(c.diaSemana-d.getDay()+7)%7;d.setDate(d.getDate()+dif);
-  for(let i=0;i<8;i++){out.push({contaId:c.id,nome:c.nome,valor:c.valor,venc:iso(d),chave:c.id+'|'+iso(d)});d.setDate(d.getDate()+7)}
- }else{
-  if(!c.dia)return[];
-  for(let i=0;i<4;i++){const base=new Date(agora.getFullYear(),agora.getMonth()+i,1);
-   const ultimo=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();
-   const d=new Date(base.getFullYear(),base.getMonth(),Math.min(c.dia,ultimo));
-   if(d<agora&&i===0)continue;
-   out.push({contaId:c.id,nome:c.nome,valor:c.valor,venc:iso(d),chave:c.id+'|'+iso(d)})}
- }
+ const mortos=out.excluidos;
+ const unir=(listaLocal,listaNuvem,tipo)=>{const m={};
+  (listaNuvem||[]).forEach(x=>{if(x&&x.id)m[x.id]=x});
+  (listaLocal||[]).forEach(x=>{if(x&&x.id)m[x.id]=m[x.id]?escolherItem(x,m[x.id],tipo):x});
+  return Object.values(m).filter(x=>!mortos[x.id])};
+ let dividas=unir(local.dividas,nuvem.dividas,'divida').map(d=>{
+  const dl=(local.dividas||[]).find(x=>x.id===d.id),dn=(nuvem.dividas||[]).find(x=>x.id===d.id);
+  return dl&&dn?Object.assign({},d,{pago:Math.max(dl.pago||0,dn.pago||0)}):d});
+ /* mesma conta mensal gerada nos dois celulares = uma só; conta excluída não deixa vencimento órfão */
+ const porContaMes={};dividas=dividas.filter(d=>{
+  if(d.contaId&&mortos[d.contaId]&&!(d.pago>0))return false;
+  if(d.contaId&&d.mesRef){const k=d.contaId+'|'+d.mesRef;
+   if(porContaMes[k]){const atual=porContaMes[k];
+    porContaMes[k]=Object.assign({},escolherItem(d,atual,'divida'),{pago:Math.max(d.pago||0,atual.pago||0)});
+    return false}
+   porContaMes[k]=d}
+  return true}).map(d=>(d.contaId&&d.mesRef)?porContaMes[d.contaId+'|'+d.mesRef]:d);
+ out.dividas=dividas;
+ out.contas=unir(local.contas,nuvem.contas,'conta');
+ out.ganhos=unir(local.ganhos,nuvem.ganhos,'ganho');
+ const saldos={};(nuvem.saldos||[]).forEach(x=>{if(x&&x.n)saldos[x.n]=x});
+ (local.saldos||[]).forEach(x=>{if(x&&x.n)saldos[x.n]=saldos[x.n]?escolherItem(x,saldos[x.n],'saldo'):x});
+ out.saldos=Object.values(saldos);
+ out.rev=Math.max(local.rev||0,nuvem.rev||0);
  return out}
-function vencimentosAbertos(){
- const todos=[];S.contas.forEach(c=>ocorrencias(c).forEach(o=>{if(!S.pagamentos[o.chave])todos.push(o)}));
- return todos.sort((a,b)=>a.venc.localeCompare(b.venc))}
-function metas(){
- const mensal=S.contas.filter(c=>c.ativa&&c.tipo==='mensal').reduce((a,c)=>a+(c.valor||0),0);
- const semanalContas=S.contas.filter(c=>c.ativa&&c.tipo==='semanal').reduce((a,c)=>a+(c.valor||0),0);
- const semanal=semanalContas+mensal*12/52;
- return{mensal,semanalContas,semanal,diaria:semanal/7,mesEquiv:semanal*52/12}}
-function somaLanc(tipo,desde){return S.lancamentos.filter(g=>g.tipo===tipo&&g.data>=desde&&g.data<=hoje()).reduce((a,g)=>a+g.valor,0)}
-function addDiasStr(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)}
-function render(){
- const m=metas(),h=hoje(),sem7=addDiasStr(h,-6);
- const ganhoHoje=somaLanc('uber',h),gastoHoje=somaLanc('gasto',h);
- const ganhoSem=somaLanc('uber',sem7),gastoSem=somaLanc('gasto',sem7);
- const liquidoHoje=ganhoHoje-gastoHoje,liquidoSem=ganhoSem-gastoSem;
- const totalSaldo=S.saldos.reduce((a,x)=>a+(x.s||0),0);
- const abertos=vencimentosAbertos();
- document.getElementById('saldos').innerHTML=
-  S.saldos.map(x=>`<div class="item"><div class="info"><b>${esc(x.n)}</b></div><span class="val">${R$(x.s)}</span><button class="sec" onclick="abrirSaldo('${x.id}')">✏️</button></div>`).join('')+
-  `<div class="item"><div class="info"><b>Total</b></div><span class="val">${R$(totalSaldo)}</span></div>`;
- document.getElementById('resumo').innerHTML=`
-  <div class="card"><div class="lab">🎯 Meta por dia</div><div class="big">${R$(m.diaria)}</div><div class="sub">média pra cobrir todas as contas</div></div>
-  <div class="card"><div class="lab">📅 Meta por semana</div><div class="big">${R$(m.semanal)}</div><div class="sub">carro ${R$(m.semanalContas)} + parte das contas do mês</div></div>
-  <div class="card"><div class="lab">🚗 Ganho de hoje (Uber)</div><div class="big">${R$(ganhoHoje)}</div><div class="sub">gasto hoje ${R$(gastoHoje)} • sobrou ${R$(liquidoHoje)}</div></div>
-  <div class="card"><div class="lab">🔥 Próximo vencimento</div><div class="big">${abertos.length?R$(abertos[0].valor):'—'}</div><div class="sub">${abertos.length?esc(abertos[0].nome)+' • '+fmtD(abertos[0].venc):'nenhum com dia definido'}</div></div>`;
- const faltaDia=Math.max(0,m.diaria-liquidoHoje),faltaSem=Math.max(0,m.semanal-liquidoSem);
- const pctDia=m.diaria>0?Math.min(100,Math.max(0,liquidoHoje/m.diaria*100)):0;
- const pctSem=m.semanal>0?Math.min(100,Math.max(0,liquidoSem/m.semanal*100)):0;
- document.getElementById('metaHoje').innerHTML=`
-  <div class="lab">Hoje: sobrou <b>${R$(liquidoHoje)}</b> de <b>${R$(m.diaria)}</b>${faltaDia>0?' • faltam <b>'+R$(faltaDia)+'</b>':' • <b>meta do dia batida 🎉</b>'}</div>
-  <div class="bar"><i style="width:${pctDia}%"></i></div>
-  <div class="lab" style="margin-top:12px">Últimos 7 dias: sobrou <b>${R$(liquidoSem)}</b> de <b>${R$(m.semanal)}</b>${faltaSem>0?' • faltam <b>'+R$(faltaSem)+'</b>':' • <b>meta da semana batida 🎉</b>'}</div>
-  <div class="bar"><i style="width:${pctSem}%"></i></div>
-  <p class="sub">Contas do mês somam ${R$(m.mensal)} (aluguel, luz, água e internet) + carro ${R$(m.semanalContas)} por semana = cerca de ${R$(m.mesEquiv)} por mês. A meta conta o que sobra depois dos gastos do dia.</p>`;
- document.getElementById('contas').innerHTML=S.contas.map(c=>{
-  const quando=c.tipo==='semanal'
-   ?(c.diaSemana==null?'<span class="pill amber">escolher o dia da semana</span>':'toda '+DIAS_SEMANA[c.diaSemana])
-   :(c.dia?'vence dia '+c.dia:'<span class="pill amber">sem dia de vencimento</span>');
-  return`<div class="item"><div class="info"><b>${esc(c.nome)}</b><div class="sub">${c.tipo==='semanal'?'por semana':'por mês'} • ${quando}${c.ativa?'':' • pausada'}</div></div><span class="val">${R$(c.valor)}</span><button class="sec" onclick="abrirConta('${c.id}')">✏️</button></div>`}).join('')+
-  `<div class="item"><div class="info"><b>Total das contas do mês</b></div><span class="val">${R$(m.mensal)}</span></div>`;
- document.getElementById('proximos').innerHTML=abertos.length?abertos.slice(0,14).map(o=>{
-  const dias=Math.round((new Date(o.venc+'T12:00:00')-new Date(h+'T12:00:00'))/86400000);
-  const selo=dias<0?'<span class="pill red">vencida há '+(-dias)+'d</span>':dias===0?'<span class="pill amber">vence hoje</span>':dias===1?'<span class="pill amber">vence amanhã</span>':'<span class="pill">em '+dias+' dias</span>';
-  return`<div class="item"><div class="info"><b>${esc(o.nome)}</b><div class="sub">vence ${fmtD(o.venc)} ${selo}</div></div><span class="val">${R$(o.valor)}</span><button onclick="abrirPagar('${o.chave}')">Pagar</button></div>`}).join('')
-  :'<p class="sub">Nenhum vencimento com dia definido. Escolha o dia da água e do carro em 🏠 Contas.</p>';
- const hist=[...S.lancamentos].sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,60);
- document.getElementById('historico').innerHTML=hist.length?hist.map(g=>`<div class="hist"><span>${g.tipo==='uber'?'🚗 Uber':g.tipo==='pagamento'?'✅ Pagamento':'💸 Gasto'} • ${fmtD(g.data)} • ${fmtHora(g)}${g.obs?' • '+esc(g.obs):''}</span><b>${g.tipo==='uber'?'+':'−'}${R$(g.valor)}</b></div>`).join('')
-  :'<p class="sub">Nada lançado ainda. Toque em 🚗 Uber ou 💸 Gasto.</p>';
+let saveT,enviarT,envioEmCurso=false,streamAtivo=false;
+function salvar(){S.atualizado=Date.now();tinhaLocal=true;syncMeta.pendente=true;
+ gravarSyncMeta();gravarLocal();syncOk(true,'salvando nos outros celulares…');
+ clearTimeout(saveT);saveT=setTimeout(enviar,250)}
+async function enviar(){
+ if(envioEmCurso||!syncMeta.pendente)return;
+ envioEmCurso=true;clearTimeout(enviarT);
+ try{
+  for(let volta=0;volta<5&&syncMeta.pendente;volta++){
+   let nuvem=null,leu=false;
+   const r=await fetch(DB+'?t='+Date.now(),{cache:'no-store'});
+   if(!r.ok)throw new Error('ler nuvem');
+   nuvem=await r.json();leu=true;
+   if(leu&&nuvem&&(nuvem.dividas||nuvem.contas)){nuvem=normalizarEstado(nuvem);
+    if(!tinhaLocal){adotarNuvem(nuvem);break}
+    if((syncMeta.baseRev==null||(nuvem.rev||0)!==syncMeta.baseRev)&&nuvem.origem!==syncMeta.dev){
+     S=mesclarEstados(S,nuvem);garantirSaldos();garantirContas();
+     gerarOcorrenciasContas();render()}}
+   S.rev=Math.max(S.rev||0,(nuvem&&nuvem.rev)||0,syncMeta.baseRev||0)+1;
+   S.origem=syncMeta.dev;S.atualizado=Date.now();
+   const marca=S.atualizado,corpo=JSON.stringify(S);
+   const rp=await fetch(DB,{method:'PUT',headers:{'Content-Type':'application/json'},body:corpo});
+   if(!rp.ok)throw new Error('gravar nuvem');
+   syncMeta.baseRev=S.rev;tinhaLocal=true;
+   if(S.atualizado===marca)syncMeta.pendente=false;
+   gravarSyncMeta();gravarLocal();render();
+   if(!syncMeta.pendente)syncOk(true,'sincronizado ✓ '+horaAgora());
+  }
+ }catch(e){syncOk(false);enviarT=setTimeout(enviar,5000)}
+ envioEmCurso=false;
+ if(syncMeta.pendente&&!enviarT)enviarT=setTimeout(enviar,300)}
+function adotarNuvem(nuvem){
+ if(!nuvem||(!nuvem.dividas&&!nuvem.contas))return false;nuvem=normalizarEstado(nuvem);
+ const revNuvem=nuvem.rev||0;
+ if(nuvem.origem===syncMeta.dev&&revNuvem===(S.rev||0)){
+  syncMeta.baseRev=revNuvem;gravarSyncMeta();return false}
+ if(tinhaLocal&&syncMeta.baseRev!=null&&revNuvem<=syncMeta.baseRev&&!syncMeta.pendente)return false;
+ if(!tinhaLocal)S=nuvem;
+ else if(syncMeta.pendente||syncMeta.baseRev==null)S=mesclarEstados(S,nuvem);
+ else S=nuvem;
+ tinhaLocal=true;
+ garantirSaldos();garantirContas();
+ const gerou=gerarOcorrenciasContas();
+ syncMeta.baseRev=revNuvem;
+ const difere=JSON.stringify(Object.assign({},S,{rev:revNuvem,origem:nuvem.origem,atualizado:nuvem.atualizado}))!==JSON.stringify(nuvem);
+ gravarLocal();gravarSyncMeta();render();
+ if(gerou||difere){syncMeta.pendente=true;gravarSyncMeta();
+  clearTimeout(saveT);saveT=setTimeout(enviar,250)}
+ else if(!syncMeta.pendente)syncOk(true,'sincronizado ✓ '+horaAgora());
+ return true}
+let puxando=false;
+async function puxar(){
+ if(puxando)return;puxando=true;
+ try{
+  const r=await fetch(DB+'?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('ler nuvem');
+  const c=await r.json();
+  if(c&&(c.dividas||c.contas)){adotarNuvem(c);if(syncMeta.pendente)enviar()}
+  else{syncMeta.pendente=true;gravarSyncMeta();enviar()}
+ }catch(e){
+  garantirContas();
+  if(gerarOcorrenciasContas())salvar();
+  render();if(!streamAtivo)syncOk(false)}
+ puxando=false}
+/* tempo real: stream do Firebase avisa na hora que outro celular salva */
+function tratarEventoNuvem(evento,pacote){
+ if(!pacote||evento==='keep-alive')return;
+ if(pacote.path==='/'&&pacote.data&&(pacote.data.dividas||pacote.data.contas))adotarNuvem(pacote.data);
+ else if(pacote.data)puxar()}
+let streamTentativa=0;
+async function ouvirNuvem(){
+ try{
+  const r=await fetch(DB,{headers:{Accept:'text/event-stream'},cache:'no-store'});
+  if(!r.ok||!r.body||!r.body.getReader)throw new Error('sem stream');
+  streamAtivo=true;streamTentativa=0;
+  if(!syncMeta.pendente)syncOk(true,'sincronizado ✓ tempo real');
+  const leitor=r.body.getReader(),dec=new TextDecoder();
+  let buf='',evento='';
+  for(;;){
+   const parte=await leitor.read();if(parte.done)break;
+   buf+=dec.decode(parte.value,{stream:true});
+   let corte;
+   while((corte=buf.indexOf('\n'))>=0){
+    const linha=buf.slice(0,corte).trim();buf=buf.slice(corte+1);
+    if(linha.startsWith('event:'))evento=linha.slice(6).trim();
+    else if(linha.startsWith('data:')){
+     const txt=linha.slice(5).trim();
+     if(txt&&txt!=='null'){try{tratarEventoNuvem(evento,JSON.parse(txt))}catch(e){}}}}}
+ }catch(e){}
+ streamAtivo=false;
+ streamTentativa=Math.min(streamTentativa+1,6);
+ setTimeout(ouvirNuvem,Math.min(30000,1000*Math.pow(2,streamTentativa)))}
+function acordarSync(){puxar();if(syncMeta.pendente)enviar()}
+window.addEventListener('online',acordarSync);
+window.addEventListener('focus',acordarSync);
+window.addEventListener('pageshow',acordarSync);
+if(typeof document!=='undefined'&&document.addEventListener)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)acordarSync()});
+window.addEventListener('pagehide',()=>{
+ if(!syncMeta.pendente)return;
+ try{const corpo=JSON.stringify(S);
+  if(corpo.length<60000)fetch(DB,{method:'PUT',headers:{'Content-Type':'application/json'},body:corpo,keepalive:true})}catch(e){}});
+function pill(d){const f=falta(d);if(f<=0)return'<span class="pill green">PAGO ✓</span>';
+ const dias=Math.round((new Date(d.venc+'T12:00')-new Date(hoje()+'T12:00'))/864e5);
+ if(dias<0)return'<span class="pill red">VENCIDA há '+(-dias)+'d</span>';if(dias===0)return'<span class="pill red">VENCE HOJE</span>';
+ if(dias<=7)return'<span class="pill amber">em '+dias+'d</span>';return'<span class="pill">em '+dias+'d</span>'}
+function linha(d){const f=falta(d);return`<div class="debt"><div class="info"><b>${esc(d.pessoa)} • ${esc(d.banco)}</b> ${pill(d)}
+<div class="sub">Vence ${fmtD(d.venc)}${d.obs?' • '+esc(d.obs):''}${d.pago>0&&f>0?' • já pago '+R$(d.pago):''}</div></div>
+<div class="val">${R$(f)}</div>${f>0?`<button onclick="abrirPagar('${d.id}')">Pagar</button>`:''}
+<button class="sec" onclick="abrirDivida('${d.id}')">✏️</button></div>`}
+function garantirContas(){if(!Array.isArray(S.contas))S.contas=inicial().contas}
+function dataMesDia(a,m,dia){const ultimo=new Date(a,m,0).getDate();
+ return a+'-'+String(m).padStart(2,'0')+'-'+String(Math.min(dia,ultimo)).padStart(2,'0')}
+function nomeConta(c){return (c.grupo==='Carro'?'🚗 Carro':'🏠 Casa')+' — '+c.nome}
+const DIAS_SEMANA=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function gerarOcorrenciasContas(){let mudou=false;const hj=hoje();
+ (S.contas||[]).forEach(c=>{if(!c.ativa||!(c.valor>0))return;
+  const criar=(venc,ref,obs)=>{if(S.dividas.some(d=>d.contaId===c.id&&d.mesRef===ref))return;
+   let oid='oc_'+c.id+'_'+ref;
+   if(S.excluidos&&S.excluidos[oid])oid+='_'+Date.now().toString(36);
+   S.dividas.push({id:oid,pessoa:'Felipe',banco:nomeConta(c),venc,valor:c.valor,pago:0,contaId:c.id,mesRef:ref,_ts:Date.now(),obs});mudou=true};
+  if(c.freq==='semanal'){if(c.diaSemana==null||!(c.diaSemana>=0&&c.diaSemana<=6))return;
+   const base=new Date(hj+'T12:00');let delta=(c.diaSemana-base.getDay()+7)%7;
+   for(let k=0;k<6;k++)criar(addDias(hj,delta+7*k),'sem_'+addDias(hj,delta+7*k),
+    'conta semanal recorrente • toda '+DIAS_SEMANA[c.diaSemana]);return}
+  if(!(c.dia>=1&&c.dia<=31))return;
+  let[a,m]=hj.split('-').map(Number);
+  if(dataMesDia(a,m,c.dia)<hj){m++;if(m>12){m=1;a++}}
+  [0,1].forEach(k=>{let aa=a,mm=m+k;if(mm>12){mm-=12;aa++}
+   const venc=dataMesDia(aa,mm,c.dia);
+   criar(venc,venc.slice(0,7),'conta mensal recorrente • vence dia '+c.dia)})});
+ return mudou}
+function sincronizarConta(c){
+ if(!c.ativa||!(c.valor>0)){
+  S.dividas.forEach(d=>{if(d.contaId===c.id&&!(d.pago>0))marcarExcluido(d.id)});
+  S.dividas=S.dividas.filter(d=>!(d.contaId===c.id&&!(d.pago>0)));return}
+ S.dividas.forEach(d=>{if(d.contaId===c.id&&falta(d)>0){tocar(d);d.banco=nomeConta(c);
+  d.valor=Math.max(c.valor,d.pago||0);
+  if(d.mesRef&&c.dia>=1&&c.dia<=31){const[a,m]=d.mesRef.split('-').map(Number);d.venc=dataMesDia(a,m,c.dia)}
+  d.obs=c.freq==='semanal'?'conta semanal recorrente • toda '+DIAS_SEMANA[c.diaSemana]:'conta mensal recorrente • vence dia '+c.dia}});
+ gerarOcorrenciasContas()}
+/* previsão de término: ritmo do que já foi pago (ou ganho líquido, ou meta) sobre o que falta */
+function addDias(data,n){const d=new Date(data+'T12:00');d.setDate(d.getDate()+n);
+ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function diffDias(a,b){return Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5)}
+const nomeMesAno=data=>new Date(data+'T12:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+function previsaoTermino(faltaTotal,metaDia,base){base=base||hoje();
+ const abertas=S.dividas.filter(d=>falta(d)>0);
+ const ultimoVenc=abertas.length?abertas.map(d=>d.venc).sort().pop():null;
+ const out={falta:faltaTotal,ritmo:0,fonte:'',amostraDias:0,janelaDias:0,dias:null,data:null,
+  diasMeta:null,dataMeta:null,ultimoVenc,diasUltimo:ultimoVenc?Math.max(0,diffDias(base,ultimoVenc)):null};
+ if(faltaTotal<=0){out.dias=0;out.data=base;return out}
+ const desde=addDias(base,-29);
+ const naJanela=g=>g.data>=desde&&g.data<=base;
+ const pagamentos=S.ganhos.filter(g=>g.tipo==='pagamento'&&naJanela(g));
+ const totalPago=pagamentos.reduce((a,g)=>a+g.valor,0);
+ const ganhos=S.ganhos.filter(g=>(g.tipo==='uber'||g.tipo==='outro')&&naJanela(g));
+ const saidasConta=S.ganhos.filter(g=>naJanela(g)&&((g.tipo==='gasto'&&g.forma==='conta')||
+  (g.tipo==='compra'&&String(g.obs||'').includes('à vista conta'))));
+ const liquido=ganhos.reduce((a,g)=>a+g.valor,0)-saidasConta.reduce((a,g)=>a+g.valor,0);
+ // janela mínima de 7 dias: um pagamento grande num dia só não vira ritmo irreal
+ const ritmoDe=(lista,total)=>{if(!(total>0)||!lista.length)return 0;
+  const primeira=lista.map(g=>g.data).sort()[0];
+  out.amostraDias=diffDias(primeira,base)+1;
+  out.janelaDias=Math.min(30,Math.max(7,out.amostraDias));
+  return total/out.janelaDias};
+ if(totalPago>0){out.ritmo=ritmoDe(pagamentos,totalPago);out.fonte='pagamentos'}
+ else if(liquido>0){out.ritmo=ritmoDe(ganhos,liquido);out.fonte='ganhos'}
+ else if(metaDia>0){out.ritmo=metaDia;out.fonte='meta'}
+ if(out.ritmo>0){out.dias=Math.ceil(faltaTotal/out.ritmo);out.data=addDias(base,out.dias)}
+ if(metaDia>0){out.diasMeta=Math.ceil(faltaTotal/metaDia);out.dataMeta=addDias(base,out.diasMeta)}
+ return out}
+
+/* histórico de gastos: filtro por pessoa/período e agrupado por dia */
+let histGastoPessoa='',histGastoPeriodo='todos';
+function filtrarHistoricoGastos(pessoa){histGastoPessoa=pessoa==='Felipe'?'Felipe':'';render()}
+function filtrarHistoricoPeriodo(periodo){histGastoPeriodo=['hoje','7','30'].includes(periodo)?periodo:'todos';render()}
+function historicoGastosHTML(){
+ const corte=histGastoPeriodo==='hoje'?hoje():histGastoPeriodo==='7'?addDias(hoje(),-6):histGastoPeriodo==='30'?addDias(hoje(),-29):'';
+ const noPeriodo=S.ganhos.filter(g=>g.tipo==='gasto'&&g.data&&(!corte||g.data>=corte)&&g.data<=hoje());
+ const filtrados=noPeriodo.filter(g=>!histGastoPessoa||g.pessoa===histGastoPessoa)
+  .sort((a,b)=>b.data.localeCompare(a.data)||(b.ts||0)-(a.ts||0));
+ const totalPessoa=p=>noPeriodo.filter(g=>g.pessoa===p).reduce((a,g)=>a+g.valor,0);
+ const totalFiltrado=filtrados.reduce((a,g)=>a+g.valor,0);
+ const dias={};filtrados.forEach(g=>{(dias[g.data]=dias[g.data]||[]).push(g)});
+ const rotuloDia=d=>d===hoje()?'Hoje — '+fmtD(d):d===addDias(hoje(),-1)?'Ontem — '+fmtD(d):fmtD(d);
+ const grupos=Object.keys(dias).sort().reverse().map(d=>{
+  const itens=dias[d],tot=itens.reduce((a,g)=>a+g.valor,0);
+  const tb=itens.reduce((a,g)=>a+g.valor,0);
+  return `<div class="histdia"><div class="hist"><span><b>📅 ${rotuloDia(d)}</b><br><span class="sub">Felipe ${R$(tb)} • ${itens.length} lançamento${itens.length===1?'':'s'}</span></span><b>−${R$(tot)}</b></div>`+
+   itens.map(g=>`<div class="hist"><span>💸 <b>${esc(g.pessoa||'Sem pessoa')}</b> • ${fmtHora(g)}${g.obs?' • '+esc(g.obs):''}</span><b>−${R$(g.valor)}</b></div>`).join('')+'</div>'}).join('');
+ return `<h3 style="margin:4px 0 2px">💸 Gastos por pessoa e por dia</h3>
+<p class="sub">Gastos do Felipe no período escolhido: <b>${R$(totalFiltrado)}</b>.</p>
+<div class="histfilt">
+<button type="button" class="sec${!histGastoPessoa?' on':''}" onclick="filtrarHistoricoGastos('')">Todos</button>
+<button type="button" class="sec${histGastoPessoa==='Felipe'?' on':''}" onclick="filtrarHistoricoGastos('Felipe')">Felipe</button></div>
+<label class="sub" for="histGastoPeriodo"><b>Período</b></label>
+<select id="histGastoPeriodo" onchange="filtrarHistoricoPeriodo(this.value)">
+<option value="todos"${histGastoPeriodo==='todos'?' selected':''}>Todos os dias</option>
+<option value="hoje"${histGastoPeriodo==='hoje'?' selected':''}>Hoje</option>
+<option value="7"${histGastoPeriodo==='7'?' selected':''}>Últimos 7 dias</option>
+<option value="30"${histGastoPeriodo==='30'?' selected':''}>Últimos 30 dias</option></select>
+<p class="sub" style="margin-top:8px">${filtrados.length} gasto${filtrados.length===1?'':'s'} em ${Object.keys(dias).length} dia${Object.keys(dias).length===1?'':'s'}${histGastoPessoa?' de '+esc(histGastoPessoa):''} • total <b>−${R$(totalFiltrado)}</b></p>`+
+ (grupos||'<p class="sub">Nenhum gasto nesse filtro. Lance em 💸 Gasto, nos botões de baixo.</p>');
 }
-/* modal + voltar do celular fecha o modal sem sair */
+function render(){
+ const tot=S.dividas.reduce((a,d)=>a+d.valor,0),pg=S.dividas.reduce((a,d)=>a+(d.pago||0),0),fl=tot-pg;
+ const pct=tot?Math.min(100,pg/tot*100):0;
+ const ganhosHoje=S.ganhos.filter(g=>g.data===hoje()&&(g.tipo==='uber'||g.tipo==='outro')).reduce((a,g)=>a+g.valor,0);
+ const gastosHoje=S.ganhos.filter(g=>g.data===hoje()&&g.tipo==='gasto');
+ const gastoHoje=gastosHoje.reduce((a,g)=>a+g.valor,0);
+ const gastoFelipe=gastoHoje;
+ const gastoContaHoje=gastosHoje.filter(g=>g.forma==='conta').reduce((a,g)=>a+g.valor,0);
+ const liquidoHoje=ganhosHoje-gastoContaHoje;
+ const uberHoje=S.ganhos.filter(g=>g.data===hoje()&&g.tipo==='uber').reduce((a,g)=>a+g.valor,0);
+ const outroHoje=S.ganhos.filter(g=>g.data===hoje()&&g.tipo==='outro').reduce((a,g)=>a+g.valor,0);
+ // meta: tudo que vence nos próximos 30 dias (inclui vencidas) dividido pelos dias até o último vencimento do bloco, mínimo 1
+ const lim=new Date(hoje()+'T12:00');lim.setDate(lim.getDate()+30);
+ const bloco=S.dividas.filter(d=>falta(d)>0&&new Date(d.venc+'T12:00')<=lim);
+ const semDia=(S.contas||[]).filter(c=>c.ativa&&c.valor>0&&((c.freq==='semanal'&&(c.diaSemana==null||!(c.diaSemana>=0&&c.diaSemana<=6)))||(c.freq!=='semanal'&&!(c.dia>=1&&c.dia<=31))))
+  .reduce((a,c)=>a+(c.freq==='semanal'?c.valor*30/7:c.valor),0);
+ const somaBloco=bloco.reduce((a,d)=>a+falta(d),0)+semDia;
+ const metaDia=somaBloco?Math.ceil(somaBloco/30):0;
+ const faltaHoje=Math.max(0,metaDia-liquidoHoje);
+ document.getElementById('resumo').innerHTML=`
+ <div class="card"><div class="lab">Falta pagar no total</div><div class="big">${R$(fl)}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="sub">${pct.toFixed(1)}% quitado • já pago ${R$(pg)} de ${R$(tot)}</div></div>
+ <div class="card"><div class="lab">Meta por dia (próx. 30 dias)</div><div class="big">${R$(metaDia)}</div><div class="sub">${R$(somaBloco)} vencendo em 30 dias</div></div>
+ <div class="card"><div class="lab">Ganho de hoje</div><div class="big">${R$(ganhosHoje)}</div><div class="sub">🚗 Uber ${R$(uberHoje)} • 💼 Outro ${R$(outroHoje)}</div></div>
+ <div class="card"><div class="lab">💸 Gasto de hoje</div><div class="big">${R$(gastoHoje)}</div><div class="sub">Felipe ${R$(gastoFelipe)}${gastoContaHoje?' • na conta abateu '+R$(gastoContaHoje)+' do ganho':''}</div></div>`;
+ document.getElementById('metaHoje').innerHTML=metaDia===0?'<b>🎉 Nada vencendo nos próximos 30 dias!</b>':
+  faltaHoje>0?`<b>Faltam ${R$(faltaHoje)} hoje</b> pra bater a meta de ${R$(metaDia)}.${gastoContaHoje?' (ganho '+R$(ganhosHoje)+' − gasto na conta '+R$(gastoContaHoje)+' = '+R$(liquidoHoje)+')':''}<div class="bar"><i style="width:${Math.max(0,Math.min(100,liquidoHoje/metaDia*100))}%"></i></div>`
+  :`<b>✅ Meta de hoje batida!</b> ${R$(liquidoHoje)} de ${R$(metaDia)}.${gastoContaHoje?' (já abatido o gasto na conta de '+R$(gastoContaHoje)+')':''}<div class="bar"><i style="width:100%"></i></div>`;
+ const prev=previsaoTermino(fl,metaDia);
+ const fonteTxt=prev.fonte==='pagamentos'?'pelo ritmo dos pagamentos lançados nos últimos 30 dias'
+  :prev.fonte==='ganhos'?'pelo ritmo do ganho líquido (Uber + outro ganho − gasto na conta) dos últimos 30 dias'
+  :'pela meta por dia (ainda sem pagamento/ganho lançado pra medir o ritmo)';
+ document.getElementById('previsao').innerHTML=fl<=0?'<b>🎉 Tudo pago!</b> Nenhuma dívida cadastrada em aberto.'
+  :prev.dias==null?'<b>Lance um pagamento ou ganho</b> pra eu calcular em quantos dias você termina.'
+   +(prev.ultimoVenc?'<div class="sub">Último vencimento cadastrado: '+fmtD(prev.ultimoVenc)+' ('+nomeMesAno(prev.ultimoVenc)+').</div>':'')
+  :`<div class="big">${prev.dias} dia${prev.dias===1?'':'s'} — termina em ${fmtD(prev.data)}</div>
+<div class="sub" style="text-transform:capitalize">${nomeMesAno(prev.data)}</div>
+<div style="margin-top:6px">Falta <b>${R$(fl)}</b> • ritmo de <b>${R$(prev.ritmo)}/dia</b>, ${fonteTxt}.</div>`
+   +(prev.amostraDias>0&&prev.amostraDias<7?'<div class="sub">Base ainda curta ('+prev.amostraDias+' dia'+(prev.amostraDias===1?'':'s')+' de lançamento): contei no mínimo 7 dias pra não enganar com um dia só — a previsão fica mais certa conforme você lança.</div>':'')
+   +(prev.diasMeta!=null&&prev.fonte!=='meta'?'<div style="margin-top:6px">🎯 Batendo a meta de <b>'+R$(metaDia)+'/dia</b>: termina em <b>'+prev.diasMeta+' dias, '+fmtD(prev.dataMeta)+'</b> ('+nomeMesAno(prev.dataMeta)+').</div>':'')
+   +(prev.ultimoVenc?'<div class="sub" style="margin-top:6px">Último vencimento cadastrado: '+fmtD(prev.ultimoVenc)+' — pagando adiantado no seu ritmo, você quita antes dele. Compra/gasto novo no crédito empurra a data, e as contas do mês (água, luz, aluguel) renovam todo mês.</div>':'');
+ const contas=S.contas||[],totContas=contas.filter(c=>c.ativa&&c.valor>0).reduce((a,c)=>a+(c.freq==='semanal'?c.valor*52/12:c.valor),0);
+ document.getElementById('contas').innerHTML=contas.map(c=>{
+  const proxC=[...S.dividas].filter(d=>d.contaId===c.id&&falta(d)>0).sort((x,y)=>x.venc.localeCompare(y.venc))[0];
+  return`<div class="debt"><div class="info"><b>${esc(nomeConta(c))}</b>${c.ativa?'':' <span class="pill amber">desativada</span>'}
+<div class="sub">${c.freq==='semanal'?(c.diaSemana!=null&&c.diaSemana>=0&&c.diaSemana<=6?'toda semana • toda '+DIAS_SEMANA[c.diaSemana]+(proxC?' • próximo '+fmtD(proxC.venc):''):'toda semana • dia da semana não escolhido — ✏️ pra escolher (já entra na meta)'):(c.dia?'todo mês • vence dia '+c.dia+(proxC?' • próximo '+fmtD(proxC.venc):''):'todo mês • sem dia de vencimento — ✏️ pra escolher (já entra na meta)')}</div></div>
+<div class="val">${c.valor>0?R$(c.valor)+(c.freq==='semanal'?'/semana':'/mês'):'—'}</div>
+<button class="sec" onclick="abrirConta('${c.id}')">✏️</button></div>`}).join('')
+  +`<div class="hist"><span><b>Total das contas</b> (equivalente por mês, carro semanal incluído)</span><b>${R$(totContas)}/mês</b></div>`;
+ const prox=[...S.dividas].filter(d=>falta(d)>0).sort((a,b)=>a.venc.localeCompare(b.venc));
+ document.getElementById('proximos').innerHTML=prox.length?'<p class="sub">Lista completa: '+prox.length+' vencimento(s) em aberto, do mais perto pro mais longe • falta '+R$(prox.reduce((a,d)=>a+falta(d),0))+'</p>'+prox.map(linha).join(''):'<b>🎉 Todas pagas!</b>';
+ const meses={};S.dividas.forEach(d=>{const m=d.venc.slice(0,7);meses[m]=meses[m]||{t:0,p:0};meses[m].t+=d.valor;meses[m].p+=d.pago||0});
+ document.getElementById('meses').innerHTML=Object.keys(meses).sort().map(m=>{const x=meses[m],p=x.t?x.p/x.t*100:0;
+  const nome=new Date(m+'-15T12:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  return`<div style="margin-bottom:10px"><div class="row"><b style="text-transform:capitalize">${nome}</b><span class="val">${R$(x.t-x.p)} falta</span></div><div class="bar"><i style="width:${p}%"></i></div><div class="sub">total ${R$(x.t)} • pago ${R$(x.p)}</div></div>`}).join('');
+ const f=document.getElementById('filtro').value;
+ document.getElementById('lista').innerHTML=[...S.dividas].filter(d=>!f||d.pessoa===f).sort((a,b)=>a.venc.localeCompare(b.venc)).map(linha).join('')||'<p class="sub">Nenhuma dívida.</p>';
+ document.getElementById('saldos').innerHTML=S.saldos.map((s,i)=>`<div class="hist saldoLinha"><span class="saldoNome">${esc(s.n)}</span><span class="saldoVal"><b>${R$(s.s)} • crédito livre ${s.c!=null?R$(s.c):'não configurado'}</b></span><button class="sec" onclick="abrirSaldo(${i})" aria-label="Configurar saldo e crédito livre ${esc(s.n)}">✏️</button></div>`).join('')
+  +`<div class="hist"><span><b>Total em banco</b></span><b>${R$(S.saldos.reduce((a,x)=>a+(x.s||0),0))}</b></div>`
+  +`<div class="hist"><span><b>Total de crédito livre</b> (configurado)</span><b>${R$(S.saldos.reduce((a,x)=>a+(x.c||0),0))}</b></div>`
+  +'<p class="sub">Toque no ✏️ de cada banco pra configurar o saldo e o crédito livre dele. Saldo soma sozinho ao lançar ganho do Uber/outro ganho na conta, e desconta ao pagar dívida, lançar gasto na conta ou compra à vista. Não usar o crédito livre — é ele que vira dívida nova.</p>';
+ const hist=[...S.ganhos].sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,15);
+ document.getElementById('historico').innerHTML=historicoGastosHTML()+'<h3 style="margin:18px 0 2px">🧾 Últimos lançamentos</h3>'+(hist.length?hist.map(g=>`<div class="hist"><span>${g.tipo==='uber'?'🚗 Uber':g.tipo==='outro'?'💼 Outro ganho':g.tipo==='compra'?'🛒 Compra':g.tipo==='gasto'?'💸 Gasto diário '+(g.pessoa||''):g.tipo==='ajuste'?'🏦 Ajuste de saldo':'💸 Pagamento'} • ${fmtD(g.data)} • ${fmtHora(g)}${g.obs?' • '+esc(g.obs):''}</span><b>${g.tipo==='gasto'||g.tipo==='ajuste'?'−':''}${R$(g.valor)}</b></div>`).join(''):'<p class="sub">Nada lançado ainda. Toque em 🚗 Uber, 💼 Outro ganho ou 💸 Gasto.</p>');
+}
+/* modal + voltar do celular */
 let modalAberto=false;
-function abrirModal(html){document.getElementById('sheet').innerHTML=html;
- document.getElementById('modal').classList.add('open');
- if(!modalAberto){history.pushState({m:1},'');modalAberto=true}
- const i=document.querySelector('#sheet input');if(i)setTimeout(()=>i.focus(),80)}
-function fecharModal(){document.getElementById('modal').classList.remove('open');
- if(modalAberto){modalAberto=false;history.back()}}
-window.addEventListener('popstate',()=>{if(modalAberto){modalAberto=false;
- document.getElementById('modal').classList.remove('open')}});
+function abrirModal(html){document.getElementById('sheet').innerHTML=html;document.getElementById('modal').classList.add('open');
+ if(!modalAberto){history.pushState({m:1},'');modalAberto=true}const i=document.querySelector('#sheet input');if(i)setTimeout(()=>i.focus(),80)}
+function fecharModal(viaVoltar){document.getElementById('modal').classList.remove('open');
+ if(modalAberto){modalAberto=false;if(!viaVoltar)history.back()}}
+window.addEventListener('popstate',()=>{if(modalAberto)fecharModal(true)});
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')fecharModal()});
-function opcoesConta(sel){return S.saldos.map((x,i)=>`<option value="${i}"${i===sel?' selected':''}>${esc(x.n)} — ${R$(x.s)}</option>`).join('')+
- `<option value="-1">💵 Fora das contas — não mexe no saldo</option>`}
-function abrirGanho(){abrirModal(`<h2>🚗 Ganho no Uber</h2>
- <label>Quanto ganhou (R$)</label><input id="gv" inputmode="decimal" placeholder="Ex.: 180,00">
- <label>Entrou em qual conta</label><select id="gc">${opcoesConta(1)}</select>
- <div class="row" style="margin-top:16px"><button class="sec" onclick="fecharModal()">Cancelar</button><button onclick="salvarGanho()">Salvar</button></div>`)}
-function salvarGanho(){const v=num(document.getElementById('gv').value);
- if(!v||v<=0)return toast('Coloque o valor que ganhou');
- const ci=+document.getElementById('gc').value;let obs='';
- if(ci>=0&&S.saldos[ci]){S.saldos[ci].s=Math.round(((S.saldos[ci].s||0)+v)*100)/100;S.saldos[ci]._ts=Date.now();obs='entrou em '+S.saldos[ci].n}
- S.lancamentos.push({id:id(),tipo:'uber',valor:v,data:hoje(),ts:Date.now(),_ts:Date.now(),obs});
- fecharModal();salvar();toast('🚗 '+R$(v)+' lançado')}
-function abrirGasto(){abrirModal(`<h2>💸 Gasto do dia</h2>
- <label>O que foi</label><input id="go" placeholder="Ex.: gasolina, almoço">
- <label>Valor (R$)</label><input id="gv" inputmode="decimal" placeholder="Ex.: 60,00">
- <label>Saiu de qual conta</label><select id="gc">${opcoesConta(0)}</select>
- <div class="row" style="margin-top:16px"><button class="sec" onclick="fecharModal()">Cancelar</button><button onclick="salvarGasto()">Salvar</button></div>`)}
-function salvarGasto(){const v=num(document.getElementById('gv').value);
- if(!v||v<=0)return toast('Coloque o valor do gasto');
- const ci=+document.getElementById('gc').value;let obs=document.getElementById('go').value.trim();
- if(ci>=0&&S.saldos[ci]){S.saldos[ci].s=Math.round(((S.saldos[ci].s||0)-v)*100)/100;S.saldos[ci]._ts=Date.now();
-  obs=(obs?obs+' • ':'')+'saiu de '+S.saldos[ci].n}
- S.lancamentos.push({id:id(),tipo:'gasto',valor:v,data:hoje(),ts:Date.now(),_ts:Date.now(),obs});
- fecharModal();salvar();toast('💸 '+R$(v)+' lançado')}
-function abrirPagar(chave){const o=vencimentosAbertos().find(x=>x.chave===chave);if(!o)return;
- abrirModal(`<h2>✅ Pagar ${esc(o.nome)}</h2><p class="sub">Vence ${fmtD(o.venc)} • ${R$(o.valor)}</p>
- <label>Valor pago (R$)</label><input id="pv" inputmode="decimal" value="${String(o.valor).replace('.',',')}">
- <label>Saiu de qual conta</label><select id="pc">${opcoesConta(1)}</select>
- <div class="row" style="margin-top:16px"><button class="sec" onclick="fecharModal()">Cancelar</button><button onclick="salvarPagar('${chave}')">Confirmar pagamento</button></div>`)}
-function salvarPagar(chave){const o=vencimentosAbertos().find(x=>x.chave===chave);if(!o)return fecharModal();
- const v=num(document.getElementById('pv').value);if(!v||v<=0)return toast('Coloque o valor pago');
- const ci=+document.getElementById('pc').value;let obs=o.nome+' • vence '+fmtD(o.venc);
- if(ci>=0&&S.saldos[ci]){S.saldos[ci].s=Math.round(((S.saldos[ci].s||0)-v)*100)/100;S.saldos[ci]._ts=Date.now();obs+=' • saiu de '+S.saldos[ci].n}
- S.pagamentos[chave]={valor:v,data:hoje(),ts:Date.now()};
- S.lancamentos.push({id:id(),tipo:'pagamento',valor:v,data:hoje(),ts:Date.now(),_ts:Date.now(),obs});
- fecharModal();salvar();toast('✅ '+o.nome+' pago')}
-function abrirConta(cid){const c=cid?S.contas.find(x=>x.id===cid):{nome:'',valor:'',tipo:'mensal',dia:null,diaSemana:null,ativa:true};
- if(!c)return;
- abrirModal(`<h2>${cid?'✏️ Editar conta':'➕ Nova conta'}</h2>
- <label>Nome</label><input id="cn" value="${esc(c.nome)}" placeholder="Ex.: 💧 Água">
- <label>Valor (R$)</label><input id="cv" inputmode="decimal" value="${c.valor!==''&&c.valor!=null?String(c.valor).replace('.',','):''}">
- <label>Repete</label><select id="ct" onchange="trocaTipoConta()"><option value="mensal"${c.tipo==='mensal'?' selected':''}>Todo mês</option><option value="semanal"${c.tipo==='semanal'?' selected':''}>Toda semana</option></select>
- <div id="cdiaMes"><label>Dia do vencimento (1 a 31) — vazio se não souber</label><input id="cd" inputmode="numeric" value="${c.dia||''}"></div>
- <div id="cdiaSem" style="display:none"><label>Dia da semana</label><select id="cds"><option value="">Ainda não sei</option>${DIAS_SEMANA.map((d,i)=>`<option value="${i}"${c.diaSemana===i?' selected':''}>${d}</option>`).join('')}</select></div>
- <label>Situação</label><select id="ca"><option value="1"${c.ativa?' selected':''}>Ativa — entra na meta</option><option value="0"${!c.ativa?' selected':''}>Pausada — fora da meta</option></select>
- <div class="row" style="margin-top:16px"><button class="sec" onclick="fecharModal()">Cancelar</button><button onclick="salvarConta('${cid||''}')">Salvar</button></div>
- ${cid?`<div class="row" style="margin-top:8px"><button class="warn" onclick="confirmarExcluirConta('${cid}')">Excluir esta conta</button></div>`:''}`);
- trocaTipoConta()}
-function trocaTipoConta(){const t=document.getElementById('ct').value;
- document.getElementById('cdiaMes').style.display=t==='mensal'?'':'none';
- document.getElementById('cdiaSem').style.display=t==='semanal'?'':'none'}
-function salvarConta(cid){const nome=document.getElementById('cn').value.trim();
- const valor=num(document.getElementById('cv').value);
- if(!nome)return toast('Coloque o nome da conta');
- if(valor==null||valor<0)return toast('Coloque o valor da conta');
- const tipo=document.getElementById('ct').value;
- let dia=null,diaSemana=null;
- if(tipo==='mensal'){const d=document.getElementById('cd').value.trim();
-  if(d){dia=parseInt(d,10);if(!(dia>=1&&dia<=31))return toast('Dia do vencimento é de 1 a 31')}}
- else{const d=document.getElementById('cds').value;diaSemana=d===''?null:+d}
- const dados={nome,valor,tipo,dia,diaSemana,ativa:document.getElementById('ca').value==='1',_ts:Date.now()};
- if(cid){Object.assign(S.contas.find(x=>x.id===cid),dados)}
- else S.contas.push(Object.assign({id:id()},dados));
- fecharModal();salvar();toast('Conta salva ✓')}
-function confirmarExcluirConta(cid){const c=S.contas.find(x=>x.id===cid);if(!c)return;
- abrirModal(`<h2>Excluir ${esc(c.nome)}?</h2><p class="sub">Ela sai da meta e dos vencimentos. O que já foi pago fica no histórico.</p>
- <div class="row" style="margin-top:16px"><button class="sec" onclick="fecharModal()">Não, manter</button><button class="warn" onclick="excluirConta('${cid}')">Sim, excluir</button></div>`)}
-function excluirConta(cid){S.excluidos[cid]=Date.now();S.contas=S.contas.filter(x=>x.id!==cid);
- fecharModal();salvar();toast('Conta excluída')}
-function abrirSaldo(sid){const x=sid?S.saldos.find(y=>y.id===sid):{n:'',s:''};if(!x)return;
- abrirModal(`<h2>${sid?'✏️ Saldo':'➕ Nova conta / saldo'}</h2>
- <label>Nome</label><input id="sn" value="${esc(x.n)}" placeholder="Ex.: Nubank, Dinheiro">
- <label>Saldo agora (R$)</label><input id="sv" inputmode="decimal" value="${x.s!==''&&x.s!=null?String(x.s).replace('.',','):''}">
- <div class="row" style="margin-top:16px"><button class="sec" onclick="fecharModal()">Cancelar</button><button onclick="salvarSaldo('${sid||''}')">Salvar</button></div>`)}
-function salvarSaldo(sid){const n=document.getElementById('sn').value.trim();
- const v=num(document.getElementById('sv').value);
- if(!n)return toast('Coloque o nome da conta');
- if(v==null)return toast('Coloque o saldo');
- if(sid)Object.assign(S.saldos.find(x=>x.id===sid),{n,s:v,_ts:Date.now()});
- else S.saldos.push({id:id(),n,s:v,_ts:Date.now()});
- fecharModal();salvar();toast('Saldo salvo ✓')}
-render();gravarLocal();puxar();
+const num=v=>{const n=parseFloat(String(v).replace(/\./g,'').replace(',','.'));return isNaN(n)?0:n};
+/* ganho Uber/outro: escolhe em qual conta entrou e o saldo soma na hora */
+function contaGanho(){const el=document.getElementById('gconta');
+ if(!el||el.value==='fora')return null;
+ const i=parseInt(el.value,10);return S.saldos[isNaN(i)?0:i]||null}
+function previaGanho(){const el=document.getElementById('gprevia');if(!el)return;
+ const v=num(document.getElementById('gv').value),c=contaGanho();
+ el.innerHTML=v>0?(c?'Entra <b>'+R$(v)+'</b> em <b>'+esc(c.n)+'</b> agora: saldo fica <b>'+R$(c.s+v)+'</b>.'
+  :'Dinheiro fora das contas: <b>nenhum saldo soma</b> (o ganho continua contando na meta).')
+  :'Escolha em qual conta entrou o valor — o saldo soma na hora.'}
+function abrirGanho(tipo){let padrao=S.saldos.findIndex(x=>x.n.startsWith('Felipe •'));if(padrao<0)padrao=0;
+ abrirModal(`<h2>${tipo==='uber'?'🚗 Ganho do Uber':'💼 Outro ganho'}</h2>
+<label>Valor de hoje (R$)</label><input id="gv" inputmode="decimal" placeholder="Ex.: 180,00" oninput="previaGanho()">
+<label>Entrou em qual conta</label><select id="gconta" onchange="previaGanho()">${S.saldos.map((x,i)=>'<option value="'+i+'"'+(i===padrao?' selected':'')+'>'+esc(x.n)+' — saldo '+R$(x.s)+'</option>').join('')}
+<option value="fora">💵 Dinheiro fora das contas — não soma no saldo</option></select>
+<p class="sub" id="gprevia"></p>
+<div class="row" style="margin-top:16px"><button class="sec" onclick="fecharModal()">Cancelar</button>
+<button onclick="salvarGanho('${tipo}')">Salvar</button></div>`);previaGanho()}
+function salvarGanho(tipo){const v=Math.round(num(document.getElementById('gv').value)*100)/100;if(v<=0)return toast('Digite o valor');
+ const c=contaGanho();
+ if(c){c.s=Math.round((c.s+v)*100)/100;tocar(c)}
+ S.ganhos.push({id:id(),tipo,valor:v,data:hoje(),ts:Date.now(),
+  obs:c?'entrou em '+c.n:'dinheiro fora das contas'});
+ salvar();fecharModal();render();
+ toast('✅ Lançado '+R$(v)+(c?' — entrou em '+c.n+', saldo '+R$(c.s):' — sem somar no saldo'))}
+/* pagar dívida: escolhe de qual conta saiu e o saldo desconta na hora */
+let pagarId=null;
+function contaPagar(){const el=document.getElementById('pconta');
+ if(!el||el.value==='fora')return null;
+ const i=parseInt(el.value,10);return S.saldos[isNaN(i)?0:i]||null}
+function previaPagar(){const el=document.getElementById('pprevia');if(!el)return;
+ const d=S.dividas.find(x=>x.id===pagarId),v=num(document.getElementById('pv').value);
+ const usar=d?Math.min(v,falta(d)):v,c=contaPagar();
+ el.innerHTML=usar>0?(c?'Sai <b>'+R$(usar)+'</b> de <b>'+esc(c.n)+'</b> agora: saldo fica <b>'+R$(c.s-usar)+'</b>'+(c.s-usar<0?' ⚠️ negativo — confira a conta':'')+'.'
+  :'Pago com dinheiro fora das contas: <b>nenhum saldo desconta</b>.')
+  :'Escolha de qual conta saiu o pagamento — o saldo desconta na hora.'}
+function abrirPagar(did){const d=S.dividas.find(x=>x.id===did);if(!d)return;pagarId=did;
+ let padrao=S.saldos.findIndex(x=>x.n===d.pessoa+' • '+d.banco);
+ if(padrao<0)padrao=S.saldos.findIndex(x=>x.n.startsWith(d.pessoa+' •'));
+ if(padrao<0)padrao=0;
+ abrirModal(`<h2>💸 Pagar ${esc(d.pessoa)} • ${esc(d.banco)}</h2>
+<p>Falta <b>${R$(falta(d))}</b> • vence ${fmtD(d.venc)}</p><label>Valor pago (R$)</label>
+<input id="pv" inputmode="decimal" value="${falta(d).toFixed(2).replace('.',',')}" oninput="previaPagar()">
+<label>Saiu de qual conta</label><select id="pconta" onchange="previaPagar()">${S.saldos.map((x,i)=>'<option value="'+i+'"'+(i===padrao?' selected':'')+'>'+esc(x.n)+' — saldo '+R$(x.s)+'</option>').join('')}
+<option value="fora">💵 Dinheiro fora das contas — não desconta saldo</option></select>
+<p class="sub" id="pprevia"></p>
+<div class="row" style="margin-top:16px"><button class="sec" onclick="fecharModal()">Cancelar</button>
+<button onclick="salvarPagar('${did}')">Confirmar pagamento</button></div>`);previaPagar()}
+function salvarPagar(did){const d=S.dividas.find(x=>x.id===did),v=num(document.getElementById('pv').value);
+ if(!d||v<=0)return toast('Digite o valor');
+ const usar=Math.round(Math.min(v,falta(d))*100)/100;
+ if(usar<=0)return toast('Essa dívida já está paga');
+ const c=contaPagar();
+ d.pago=Math.round(((d.pago||0)+usar)*100)/100;tocar(d);
+ if(c){c.s=Math.round((c.s-usar)*100)/100;tocar(c)}
+ S.ganhos.push({id:id(),tipo:'pagamento',valor:usar,data:hoje(),ts:Date.now(),
+  obs:d.pessoa+' '+d.banco+' • vence '+fmtD(d.venc)+(c?' • saiu de '+c.n:' • dinheiro fora das contas')});
+ salvar();fecharModal();render();
+ toast((falta(d)<=0?'🎉 Dívida quitada! ':'✅ Pago '+R$(usar)+' ')
+  +(c?'— saiu de '+c.n+', saldo '+R$(c.s):'— sem descontar saldo'))}
+/* configurar saldo + crédito livre de cada banco na mão */
+function abrirSaldo(i){const c=S.saldos[i];if(!c)return;
+ abrirModal(`<h2>🏦 ${esc(c.n)}</h2>
+<p class="sub">Configure o saldo e o crédito livre deste banco. Vale pra todos os bancos da lista e sincroniza nos outros celulares.</p>
+<label>Saldo real agora (R$)</label><input id="sv" inputmode="decimal" value="${String(c.s).replace('.',',')}">
+<label>Crédito livre pra gastar (R$)</label><input id="sc" inputmode="decimal" placeholder="Ex.: 500,00 — deixe vazio se não souber" value="${c.c!=null?String(c.c).replace('.',','):''}">
+<p class="sub">Crédito livre é o limite que ainda dá pra gastar no cartão. Deixar vazio apaga a configuração deste banco.</p>
+<div class="row" style="margin-top:16px"><button class="sec" onclick="fecharModal()">Cancelar</button>
+<button onclick="salvarSaldo(${i})">Salvar</button></div>`)}
+function salvarSaldo(i){const c=S.saldos[i];if(!c)return;
+ const bruto=document.getElementById('sv').value.trim();
+ if(!bruto)return toast('Digite o saldo');
+ const brutoCredito=document.getElementById('sc').value.trim();
+ const credito=brutoCredito?Math.round(num(brutoCredito)*100)/100:null;
+ if(credito!=null&&credito<0)return toast('Crédito livre não pode ser negativo');
+ c.s=Math.round(num(bruto)*100)/100;c.c=credito;tocar(c);
+ salvar();fecharModal();render();toast('🏦 '+c.n+': saldo '+R$(c.s)+(c.c!=null?' • crédito livre '+R$(c.c):' • crédito livre não configurado'))}
+function abrirDivida(did){const d=did?S.dividas.find(x=>x.id===did):{pessoa:'Felipe',banco:'',venc:hoje(),valor:'',obs:''};
+ abrirModal(`<h2>${did?'✏️ Editar':'➕ Nova'} dívida</h2>
+<label>Quem</label><select id="dp"><option selected>Felipe</option></select>
+<label>Banco / nome</label><input id="db" value="${esc(d.banco)}" placeholder="Ex.: Nubank">
+<label>Vencimento</label><input id="dv" type="date" value="${d.venc}">
+<label>Valor (R$)</label><input id="dval" inputmode="decimal" value="${d.valor?String(d.valor).replace('.',','):''}">
+<label>Observação</label><input id="dobs" value="${esc(d.obs||'')}">
+<div class="row" style="margin-top:16px"><button class="sec" onclick="fecharModal()">Cancelar</button>
+${did?`<button class="warn" onclick="excluirDivida('${did}')">Excluir</button>`:''}
+<button onclick="salvarDivida('${did||''}')">Salvar</button></div>`)}
+function salvarDivida(did){const banco=document.getElementById('db').value.trim(),valor=num(document.getElementById('dval').value),
+ venc=document.getElementById('dv').value;if(!banco||valor<=0||!venc)return toast('Preencha banco, vencimento e valor');
+ const dados={pessoa:document.getElementById('dp').value,banco,venc,valor,obs:document.getElementById('dobs').value.trim()};
+ if(did)tocar(Object.assign(S.dividas.find(x=>x.id===did),dados));else S.dividas.push({id:id(),pago:0,...dados,_ts:Date.now()});
+ salvar();fecharModal();render();toast('✅ Salvo')}
+function excluirDivida(did){const d=S.dividas.find(x=>x.id===did);
+ abrirModal(`<h2>Excluir esta dívida?</h2><p>${esc(d.pessoa)} • ${esc(d.banco)} • ${R$(d.valor)} • vence ${fmtD(d.venc)}</p>
+<div class="row"><button class="sec" onclick="fecharModal()">Não, manter</button>
+<button class="warn" onclick="marcarExcluido('${did}');S.dividas=S.dividas.filter(x=>x.id!=='${did}');salvar();fecharModal();render();toast('Excluída')">Sim, excluir</button></div>`)}
+
+function abrirConta(cid){const c=cid?(S.contas||[]).find(x=>x.id===cid):{grupo:'Casa',nome:'',valor:0,freq:'mensal',dia:null,diaSemana:null,ativa:true};
+ abrirModal(`<h2>${cid?'✏️ Editar':'➕ Nova'} conta</h2>
+<p class="sub">Conta que se repete todo mês ou toda semana. Com valor e dia definidos, entra sozinha nos vencimentos e na meta e renova sozinha. Sem dia, já entra na meta e aparece nos vencimentos quando você escolher o dia.</p>
+<label>De onde</label><select id="cgrupo"><option ${c.grupo==='Casa'?'selected':''}>Casa</option><option ${c.grupo==='Carro'?'selected':''}>Carro</option></select>
+<label>Nome da conta</label><input id="cnome" value="${esc(c.nome)}" placeholder="Ex.: Água, Luz, Aluguel, Carro alugado">
+<label>Repete</label><select id="cfreq"><option value="mensal" ${c.freq!=='semanal'?'selected':''}>Todo mês</option><option value="semanal" ${c.freq==='semanal'?'selected':''}>Toda semana</option></select>
+<label>Valor (R$)</label><input id="cvalor" inputmode="decimal" placeholder="Ex.: 180,00" value="${c.valor?String(c.valor).replace('.',','):''}">
+<label>Dia do vencimento no mês (1 a 31) — se for mensal</label><input id="cdia" inputmode="numeric" placeholder="Ex.: 10 — pode deixar vazio por enquanto" value="${c.dia||''}">
+<label>Dia da semana — se for semanal</label><select id="cdiasem"><option value="">Ainda não sei</option>${DIAS_SEMANA.map((d,i)=>'<option value="'+i+'"'+(c.diaSemana===i?' selected':'')+'>'+d+'</option>').join('')}</select>
+<label>Conta ativa?</label><select id="cativa"><option value="sim" ${c.ativa?'selected':''}>Sim — entra na meta</option><option value="nao" ${!c.ativa?'selected':''}>Não — pausada, não entra</option></select>
+<div class="row" style="margin-top:16px"><button class="sec" onclick="fecharModal()">Cancelar</button>
+${cid?`<button class="warn" onclick="excluirConta('${cid}')">Excluir</button>`:''}
+<button onclick="salvarConta('${cid||''}')">Salvar conta</button></div>`)}
+function salvarConta(cid){const nome=document.getElementById('cnome').value.trim(),
+ valor=num(document.getElementById('cvalor').value),freq=document.getElementById('cfreq').value;
+ const diaBruto=document.getElementById('cdia').value.trim(),dia=diaBruto?parseInt(diaBruto,10):null;
+ const semBruto=document.getElementById('cdiasem').value,diaSemana=semBruto===''?null:parseInt(semBruto,10);
+ if(!nome)return toast('Digite o nome da conta');
+ if(dia!=null&&(isNaN(dia)||dia<1||dia>31))return toast('Dia do vencimento: de 1 a 31, ou deixe vazio');
+ garantirContas();
+ const dados={grupo:document.getElementById('cgrupo').value,nome,valor:Math.max(0,valor),freq,
+  dia:freq==='semanal'?null:dia,diaSemana:freq==='semanal'?diaSemana:null,
+  ativa:document.getElementById('cativa').value==='sim'};
+ let c;if(cid){c=S.contas.find(x=>x.id===cid);Object.assign(c,dados)}
+ else{c={id:id(),...dados};S.contas.push(c)}
+ tocar(c);
+ sincronizarConta(c);salvar();fecharModal();render();
+ toast(c.ativa&&c.valor>0?'✅ '+nomeConta(c)+' entrou: '+R$(c.valor)+(c.freq==='semanal'?'/semana':'/mês'):'✅ Conta salva (pausada/sem valor, não entra na meta)')}
+function excluirConta(cid){const c=(S.contas||[]).find(x=>x.id===cid);if(!c)return;
+ abrirModal(`<h2>Excluir esta conta?</h2><p>${esc(nomeConta(c))}${c.valor>0?' • '+R$(c.valor)+(c.freq==='semanal'?'/semana':'/mês'):''}</p>
+<p class="sub">Somem os vencimentos futuros ainda não pagos dela. O que já foi pago fica no histórico.</p>
+<div class="row"><button class="sec" onclick="fecharModal()">Não, manter</button>
+<button class="warn" onclick="excluirContaConfirmada('${cid}')">Sim, excluir</button></div>`)}
+function excluirContaConfirmada(cid){marcarExcluido(cid);
+ S.dividas.forEach(d=>{if(d.contaId===cid&&!(d.pago>0))marcarExcluido(d.id)});
+ S.contas=S.contas.filter(x=>x.id!==cid);
+ S.dividas=S.dividas.filter(d=>!(d.contaId===cid&&!(d.pago>0)));
+ salvar();fecharModal();render();toast('Conta excluída')}
+function addMeses(data,m){const[a,mes,dia]=data.split('-').map(Number);const base=new Date(a,mes-1+m,1);
+ const ultimo=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();
+ return base.getFullYear()+'-'+String(base.getMonth()+1).padStart(2,'0')+'-'+String(Math.min(dia,ultimo)).padStart(2,'0')}
+function parcelasCompra(v,n){const cents=Math.round(v*100),base=Math.floor(cents/n),resto=cents-base*n;
+ return Array.from({length:n},(_,i)=>(base+(i<resto?1:0))/100)}
+let compraParcelas=1;
+function qtdParcelas(){return Math.min(12,Math.max(1,compraParcelas||1))}
+function escolherParcelas(n){compraParcelas=Math.min(12,Math.max(1,n));
+ document.querySelectorAll('.parcbtn').forEach(b=>b.classList.toggle('on',+b.dataset.n===compraParcelas));previaCompra()}
+/* vencimentos conhecidos dos cartões: dia = vencimento da fatura; fecha = fechamento (quando conhecido) */
+const VENC_CARTOES={}; /* nenhum cartão conhecido: o Felipe digita o dia do vencimento e fica guardado */
+function diaCartaoDigitado(idCampo,banco){const el=document.getElementById(idCampo);
+ const d=el?parseInt(el.value,10):NaN;
+ if(d>=1&&d<=31){if(!S.cartoes)S.cartoes={};S.cartoes[banco]=d;return d}
+ return (S.cartoes&&S.cartoes[banco])||null}
+function vencimentoAutomatico(pessoa,banco,base,diaDigitado){base=base||hoje();
+ const[a,m,d]=base.split('-').map(Number);
+ const cfg=diaDigitado?{dia:diaDigitado}:VENC_CARTOES[pessoa+'|'+banco];
+ if(cfg&&cfg.fecha){let aa=a,mm=m+(d>cfg.fecha?2:1);while(mm>12){mm-=12;aa++}
+  return{data:dataMesDia(aa,mm,cfg.dia),dia:cfg.dia,fecha:cfg.fecha}}
+ if(cfg){let aa=a,mm=m+(d>=cfg.dia?1:0);if(mm>12){mm-=12;aa++}
+  return{data:dataMesDia(aa,mm,cfg.dia),dia:cfg.dia}}
+ const existente=S.dividas.filter(x=>x.pessoa===pessoa&&x.banco===banco&&x.venc>=base)
+  .sort((x,y)=>x.venc.localeCompare(y.venc))[0];
+ if(existente)return{data:existente.venc,dia:+existente.venc.slice(8,10)};
+ const dt=new Date(base+'T12:00');dt.setDate(dt.getDate()+30);
+ return{data:dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0'),dia:null}}
+function formaCompra(){const el=document.getElementById('cforma');return el&&el.value==='conta'?'conta':'credito'}
+function contaCompra(){const el=document.getElementById('cconta');const i=el?parseInt(el.value,10):0;
+ return S.saldos[isNaN(i)?0:i]||S.saldos[0]}
+function atualizarFormaCompra(){const conta=formaCompra()==='conta';
+ const a=document.getElementById('ccredito'),b=document.getElementById('ccontaWrap');
+ if(a)a.style.display=conta?'none':'';if(b)b.style.display=conta?'':'none';previaCompra()}
+function previaCompra(){const el=document.getElementById('cprevia');if(!el)return;
+ const v=num(document.getElementById('cv').value);
+ if(formaCompra()==='conta'){const c=contaCompra();
+  el.innerHTML=v>0&&c?'Sai <b>'+R$(v)+'</b> de <b>'+esc(c.n)+'</b> agora: saldo fica <b>'+R$(c.s-v)+'</b>'+(c.s-v<0?' ⚠️ negativo':'')+'. Não vira dívida.'
+   :'Desconta do saldo da conta escolhida. Não vira dívida.';return}
+ const n=qtdParcelas(),pessoa=document.getElementById('cp').value,banco=document.getElementById('cb').value;
+ const auto=vencimentoAutomatico(pessoa,banco,hoje(),diaCartaoDigitado('cdiavenc',banco)),venc=auto.data;
+ const av=document.getElementById('cvencAuto');
+ if(av)av.innerHTML='📅 Vencimento automático: <b>'+esc(pessoa)+' • '+esc(banco)+'</b>'+(auto.dia?' vence dia <b>'+auto.dia+'</b>':'')+(auto.fecha?' (fecha dia '+auto.fecha+')':'')+' — 1ª parcela em <b>'+fmtD(venc)+'</b>. Não precisa marcar data.';
+ if(v<=0){el.textContent='';return}
+ const ps=parcelasCompra(v,n);
+ el.innerHTML=n===1?'Cai <b>'+R$(v)+'</b> na fatura, vencimento '+fmtD(venc)+'.'
+  :'Cai em <b>'+n+'x</b>: '+ps.map((x,i)=>R$(x)+' em '+fmtD(addMeses(venc,i))).join(' • ')+'.'}
+function abrirCompra(){compraParcelas=1;abrirModal(`<h2>🛒 Compra</h2>
+<p class="sub">No crédito vira dívida e conta na meta (parcelado cai uma parcela por mês). À vista no dinheiro/conta desconta do saldo do banco escolhido.</p>
+<label>O que comprou</label><input id="co" placeholder="Ex.: pneu, mercado, ferramenta">
+<label>Valor total da compra (R$)</label><input id="cv" inputmode="decimal" placeholder="Ex.: 350,00" oninput="previaCompra()">
+<label>Como pagou</label><select id="cforma" onchange="atualizarFormaCompra()">
+<option value="credito">💳 Cartão de crédito</option>
+<option value="conta">💵 À vista — dinheiro/conta (desconta do saldo)</option></select>
+<div id="ccredito">
+<label>Em quantas vezes (toque)</label><div class="parcgrid">${Array.from({length:12},(_,i)=>'<button type="button" class="sec parcbtn'+(i===0?' on':'')+'" data-n="'+(i+1)+'" onclick="escolherParcelas('+(i+1)+')">'+(i+1)+'x</button>').join('')}</div>
+<label>Cartão de quem</label><select id="cp" onchange="previaCompra()"><option>Felipe</option></select>
+<label>Banco do cartão</label><select id="cb" onchange="previaCompra()"><option>Nubank</option><option>Neon</option><option>BV</option><option>Itaú</option><option>Magalu</option><option>Outro</option></select>
+<label>Dia do vencimento do cartão (1 a 31)</label><input id="cdiavenc" inputmode="numeric" placeholder="Ex.: 10 — fica guardado pra esse banco" oninput="previaCompra()">
+<div class="autoVenc" id="cvencAuto"></div>
+</div>
+<div id="ccontaWrap" style="display:none">
+<label>Sai de qual conta</label><select id="cconta" onchange="previaCompra()">${S.saldos.map((x,i)=>'<option value="'+i+'">'+esc(x.n)+' — saldo '+R$(x.s)+'</option>').join('')}</select>
+</div>
+<p class="sub" id="cprevia"></p>
+<div class="row" style="margin-top:16px"><button class="sec" onclick="fecharModal()">Cancelar</button>
+<button onclick="salvarCompra()">Lançar compra</button></div>`);atualizarFormaCompra()}
+function salvarCompra(){const o=document.getElementById('co').value.trim(),v=num(document.getElementById('cv').value);
+ if(!o||v<=0)return toast('Preencha o que comprou e o valor');
+ if(formaCompra()==='conta'){const c=contaCompra();if(!c)return toast('Escolha a conta');
+  c.s=Math.round((c.s-v)*100)/100;tocar(c);
+  S.ganhos.push({id:id(),tipo:'compra',valor:v,data:hoje(),ts:Date.now(),obs:o+' • à vista conta • '+c.n});
+  salvar();fecharModal();render();
+  return toast('💵 Compra à vista: '+R$(v)+' saiu de '+c.n+' (saldo '+R$(c.s)+')')}
+ const pessoa=document.getElementById('cp').value,banco=document.getElementById('cb').value,n=qtdParcelas(),grupo=id();
+ const venc=vencimentoAutomatico(pessoa,banco,hoje(),diaCartaoDigitado('cdiavenc',banco)).data;
+ parcelasCompra(v,n).forEach((valor,i)=>{S.dividas.push({id:id(),pessoa,banco,venc:addMeses(venc,i),valor,pago:0,grupo,
+  obs:'🛒 compra: '+o+(n>1?' • parcela '+(i+1)+' de '+n:''),_ts:Date.now()})});
+ S.ganhos.push({id:id(),tipo:'compra',valor:v,data:hoje(),ts:Date.now(),obs:o+' • '+pessoa+' '+banco+(n>1?' • '+n+'x':'')});
+ salvar();fecharModal();render();toast(n>1?'🛒 Compra lançada: '+R$(v)+' em '+n+'x, uma parcela por mês':'🛒 Compra lançada: '+R$(v)+' na meta')}
+
+/* gastos diários do Felipe: conta desconta saldo e abate o ganho de hoje; crédito vira fatura e entra na meta */
+let gastoPessoa='Felipe',gastoParcelas=1;
+function escolherGastoPessoa(p){gastoPessoa='Felipe';
+ document.querySelectorAll('.gdpbtn').forEach(b=>b.classList.toggle('on',b.dataset.p===gastoPessoa));
+ const ci=S.saldos.findIndex(x=>x.n.startsWith(gastoPessoa+' •'));
+ const sel=document.getElementById('gdconta');if(sel&&ci>=0)sel.value=String(ci);previaGasto()}
+function escolherGastoParcelas(n){gastoParcelas=Math.min(12,Math.max(1,n));
+ document.querySelectorAll('.gdparcbtn').forEach(b=>b.classList.toggle('on',+b.dataset.n===gastoParcelas));previaGasto()}
+function formaGasto(){const el=document.getElementById('gdforma');return el&&el.value==='credito'?'credito':'conta'}
+function contaGasto(){const el=document.getElementById('gdconta');const i=el?parseInt(el.value,10):0;
+ return S.saldos[isNaN(i)?0:i]||S.saldos[0]}
+function atualizarFormaGasto(){const credito=formaGasto()==='credito';
+ const a=document.getElementById('gdcredito'),b=document.getElementById('gdcontaWrap');
+ if(a)a.style.display=credito?'':'none';if(b)b.style.display=credito?'none':'';previaGasto()}
+function previaGasto(){const el=document.getElementById('gdprevia');if(!el)return;
+ const v=num(document.getElementById('gdvalor').value);
+ if(formaGasto()==='conta'){const c=contaGasto();
+  el.innerHTML=v>0&&c?'Sai <b>'+R$(v)+'</b> de <b>'+esc(c.n)+'</b> agora: saldo fica <b>'+R$(c.s-v)+'</b>'+(c.s-v<0?' ⚠️ negativo':'')+'. Abate do ganho de hoje na meta. Não vira dívida.'
+   :'Desconta do saldo da conta e abate do ganho de hoje na meta. Não vira dívida.';return}
+ const n=gastoParcelas,banco=document.getElementById('gdbanco').value;
+ const auto=vencimentoAutomatico(gastoPessoa,banco,hoje(),diaCartaoDigitado('gddiavenc',banco)),venc=auto.data;
+ const av=document.getElementById('gdvencAuto');
+ if(av)av.innerHTML='📅 Vencimento automático: <b>'+esc(gastoPessoa)+' • '+esc(banco)+'</b>'+(auto.dia?' vence dia <b>'+auto.dia+'</b>':'')+(auto.fecha?' (fecha dia '+auto.fecha+')':'')+' — 1ª parcela em <b>'+fmtD(venc)+'</b>. Não precisa marcar data.';
+ if(v<=0){el.textContent='';return}
+ const ps=parcelasCompra(v,n);
+ el.innerHTML=n===1?'Cai <b>'+R$(v)+'</b> na fatura do '+esc(gastoPessoa)+', vencimento '+fmtD(venc)+', e entra na meta.'
+  :'Cai em <b>'+n+'x</b> na fatura do '+esc(gastoPessoa)+': '+ps.map((x,i)=>R$(x)+' em '+fmtD(addMeses(venc,i))).join(' • ')+'. Entra na meta.'}
+function abrirGasto(){gastoPessoa='Felipe';gastoParcelas=1;abrirModal(`<h2>💸 Gastos diários</h2>
+<p class="sub">O que você gasta no dia a dia. Na conta desconta do saldo e abate do ganho de hoje. No crédito cai na fatura automática e entra na meta.</p>
+<label>Quem gastou</label><div class="row">
+<button type="button" class="sec parcbtn gdpbtn on" data-p="Felipe" onclick="escolherGastoPessoa('Felipe')">Felipe</button></div>
+<label>Com o que gastou</label><input id="gdoque" placeholder="Ex.: mercado, gasolina, farmácia, lanche">
+<label>Valor do gasto (R$)</label><input id="gdvalor" inputmode="decimal" placeholder="Ex.: 85,00" oninput="previaGasto()">
+<label>Como pagou</label><select id="gdforma" onchange="atualizarFormaGasto()">
+<option value="conta">💵 Conta/dinheiro — desconta do saldo</option>
+<option value="credito">💳 Cartão de crédito — cai na fatura</option></select>
+<div id="gdcontaWrap">
+<label>Sai de qual conta</label><select id="gdconta" onchange="previaGasto()">${S.saldos.map((x,i)=>'<option value="'+i+'">'+esc(x.n)+' — saldo '+R$(x.s)+'</option>').join('')}</select>
+</div>
+<div id="gdcredito" style="display:none">
+<label>Banco do cartão</label><select id="gdbanco" onchange="previaGasto()"><option>Nubank</option><option>Neon</option><option>BV</option><option>Itaú</option><option>Magalu</option><option>Outro</option></select>
+<label>Em quantas vezes (toque)</label><div class="parcgrid">${Array.from({length:12},(_,i)=>'<button type="button" class="sec parcbtn gdparcbtn'+(i===0?' on':'')+'" data-n="'+(i+1)+'" onclick="escolherGastoParcelas('+(i+1)+')">'+(i+1)+'x</button>').join('')}</div>
+<label>Dia do vencimento do cartão (1 a 31)</label><input id="gddiavenc" inputmode="numeric" placeholder="Ex.: 10 — fica guardado pra esse banco" oninput="previaGasto()">
+<div class="autoVenc" id="gdvencAuto"></div>
+</div>
+<p class="sub" id="gdprevia"></p>
+<div class="row" style="margin-top:16px"><button class="sec" onclick="fecharModal()">Cancelar</button>
+<button class="gasto" onclick="salvarGasto()">Lançar gasto</button></div>`);atualizarFormaGasto()}
+function salvarGasto(){const o=document.getElementById('gdoque').value.trim(),v=num(document.getElementById('gdvalor').value);
+ if(!o||v<=0)return toast('Preencha com o que gastou e o valor');
+ if(formaGasto()==='conta'){const c=contaGasto();if(!c)return toast('Escolha a conta');
+  c.s=Math.round((c.s-v)*100)/100;tocar(c);
+  S.ganhos.push({id:id(),tipo:'gasto',pessoa:gastoPessoa,forma:'conta',valor:v,data:hoje(),ts:Date.now(),
+   obs:o+' • conta • '+c.n});
+  salvar();fecharModal();render();
+  return toast('💸 Gasto do '+gastoPessoa+': '+R$(v)+' saiu de '+c.n+' (saldo '+R$(c.s)+')')}
+ const banco=document.getElementById('gdbanco').value,n=gastoParcelas,grupo=id();
+ const venc=vencimentoAutomatico(gastoPessoa,banco,hoje(),diaCartaoDigitado('gddiavenc',banco)).data;
+ parcelasCompra(v,n).forEach((valor,i)=>{S.dividas.push({id:id(),pessoa:gastoPessoa,banco,venc:addMeses(venc,i),valor,pago:0,grupo,
+  obs:'💸 gasto diário: '+o+(n>1?' • parcela '+(i+1)+' de '+n:''),_ts:Date.now()})});
+ S.ganhos.push({id:id(),tipo:'gasto',pessoa:gastoPessoa,forma:'credito',valor:v,data:hoje(),ts:Date.now(),
+  obs:o+' • crédito '+banco+(n>1?' • '+n+'x':'')});
+ salvar();fecharModal();render();
+ toast(n>1?'💸 Gasto no crédito: '+R$(v)+' em '+n+'x na fatura do '+gastoPessoa:'💸 Gasto no crédito: '+R$(v)+' na fatura do '+gastoPessoa)}
+
+garantirContas();gerarOcorrenciasContas();render();puxar();ouvirNuvem();setInterval(puxar,15000);
 </script></body></html>
