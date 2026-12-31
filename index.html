@@ -15,7 +15,7 @@ button{border:0;border-radius:12px;padding:12px 14px;font-size:16px;font-weight:
 h2{margin:4px 0 10px;font-size:19px}input,select{width:100%;padding:12px;border:1.5px solid #bcd4c7;border-radius:12px;font-size:16px;background:#fff}
 .modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:20}.modal.open{display:flex}
 .sheet{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px;max-height:92vh;overflow:auto}.sheet label{font-size:13px;font-weight:700;display:block;margin:12px 0 4px}
-.fab{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dcebe3;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 -4px 18px #0002}.fab button{padding:11px 2px;font-size:14px;line-height:1.15}.fab button span{display:block;font-size:20px}
+.fab{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dcebe3;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 -4px 18px #0002}.fab button{padding:11px 2px;font-size:14px;line-height:1.15}.fab button span{display:block;font-size:20px}
 .nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#0a4d37;position:sticky;top:73px;z-index:4;scrollbar-width:none}.nav a{flex:0 0 auto;color:#fff;text-decoration:none;background:#ffffff22;padding:8px 13px;border-radius:99px;font-weight:700;font-size:14px}
 details.card summary{cursor:pointer;font-size:19px;font-weight:800;list-style:none}details.card summary::-webkit-details-marker{display:none}details.card summary:after{content:' ›';color:#0b6e4f}details.card[open] summary:after{content:' ⌄'}details.card summary+*{margin-top:10px}
 .debt button{padding:11px 13px}.debt .sec{padding:11px}
@@ -23,7 +23,7 @@ details.card summary{cursor:pointer;font-size:19px;font-weight:800;list-style:no
 .histfilt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.histfilt button{flex:1;padding:11px 6px}.histfilt button.on{background:#b45309;color:#fff;box-shadow:inset 0 0 0 2px #7c2d12}.histdia{margin-top:14px;padding:10px 12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px}.histdia .hist:last-child{border-bottom:0}.hist{font-size:14px;padding:8px 0;border-bottom:1px solid #eef3f0;display:flex;justify-content:space-between;gap:8px}
 .saldoLinha{align-items:center}.saldoNome{flex:1;min-width:92px}.saldoVal{text-align:right}.saldoLinha button{flex:0 0 auto;padding:11px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#12352a;color:#fff;padding:12px 18px;border-radius:99px;display:none;z-index:30;font-weight:700;max-width:92vw;text-align:center}
-.parcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}.parcgrid button{padding:13px 4px;font-size:17px}.parcgrid button.on{background:#0b6e4f;color:#fff;box-shadow:inset 0 0 0 2px #083f2e}.autoVenc{background:#e2efe8;border-radius:12px;padding:11px 12px;margin-top:12px;font-size:14px}
+.parcgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:4px}.parcgrid button{padding:13px 4px;font-size:17px}.parcgrid button.on{background:#0b6e4f;color:#fff;box-shadow:inset 0 0 0 2px #083f2e}.autoVenc{background:#e2efe8;border-radius:12px;padding:11px 12px;margin-top:12px;font-size:14px}
 @media(min-width:640px){.modal{align-items:center}.sheet{border-radius:20px}}
 </style></head><body>
 <header><h1>🎯 Meta Felipe</h1><p>Felipe • Uber • <span id="sync">sincronizando…</span></p></header>
@@ -32,7 +32,7 @@ details.card summary{cursor:pointer;font-size:19px;font-weight:800;list-style:no
 <section id="saldosCard" class="card"><h2>🏦 Saldos em banco</h2><div id="saldos"></div></section>
 <div class="grid" id="resumo"></div>
 <section id="hoje" class="card"><h2>📅 Meta de hoje</h2><div id="metaHoje"></div>
-<p class="sub">Lançar é nos botões de baixo: 🚗 Uber, 💼 Outro ganho, 💸 Gasto e 🛒 Compra. Cartões, dívidas e crédito livre começam vazios — toque em ✏️/➕ e digite os seus.</p></section>
+<p class="sub">Lançar é nos botões de baixo: 🚗 Uber, 💼 Outro ganho, 🎙️ Voz (fala todos os gastos de uma vez), 💸 Gasto e 🛒 Compra. Cartões, dívidas e crédito livre começam vazios — toque em ✏️/➕ e digite os seus.</p></section>
 <div class="card"><h2>🏁 Previsão pra terminar de pagar</h2><div id="previsao"></div></div>
 <section id="contasCard" class="card"><h2>🏠 Contas — casa + carro</h2><div id="contas"></div>
 <div class="row" style="margin-top:8px"><button class="sec" onclick="abrirConta()">➕ Nova conta</button></div>
@@ -44,7 +44,7 @@ details.card summary{cursor:pointer;font-size:19px;font-weight:800;list-style:no
 <button class="sec" onclick="abrirDivida()">➕ Nova dívida</button></div><div id="lista"></div></section>
 <details id="historicoCard" class="card"><summary>🧾 Histórico</summary><div id="historico"></div></details>
 </main>
-<div class="fab"><button onclick="abrirGanho('uber')"><span>🚗</span>Uber</button><button onclick="abrirGanho('outro')"><span>💼</span>Outro ganho</button><button class="gasto" onclick="abrirGasto()" aria-label="Gastos diários do Felipe"><span>💸</span>Gasto</button><button class="sec" onclick="abrirCompra()"><span>🛒</span>Compra</button></div>
+<div class="fab"><button onclick="abrirGanho('uber')"><span>🚗</span>Uber</button><button onclick="abrirGanho('outro')"><span>💼</span>Outro ganho</button><button onclick="abrirVozGastos()" aria-label="Falar gastos por voz" style="background:#7c3aed"><span>🎙️</span>Voz</button><button class="gasto" onclick="abrirGasto()" aria-label="Gastos diários do Felipe"><span>💸</span>Gasto</button><button class="sec" onclick="abrirCompra()"><span>🛒</span>Compra</button></div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div><div id="toast"></div>
 <script>
 (function(){try{var K='guardiao_meta-felipe_';window.addEventListener('error',function(e){try{var n=+localStorage.getItem(K+'n')||0,t=+localStorage.getItem(K+'t')||0;fetch('https://pizza-perfect-de5ba-default-rtdb.firebaseio.com/erros/meta-felipe/'+Date.now()+'.json',{method:'PUT',body:JSON.stringify({m:String(e.message||'').slice(0,200),d:new Date().toISOString()})}).catch(function(){});if(Date.now()-t>600000&&n<1){localStorage.setItem(K+'n',n+1);localStorage.setItem(K+'t',Date.now());location.reload()}}catch(_){}})}catch(_){}})();
@@ -697,6 +697,188 @@ function salvarGasto(){const o=document.getElementById('gdoque').value.trim(),v=
   obs:o+' • crédito '+banco+(n>1?' • '+n+'x':'')});
  salvar();fecharModal();render();
  toast(n>1?'💸 Gasto no crédito: '+R$(v)+' em '+n+'x na fatura do '+gastoPessoa:'💸 Gasto no crédito: '+R$(v)+' na fatura do '+gastoPessoa)}
+
+/* ===== gastos por voz: fala tudo de uma vez, detecta, CONFIRMA, so entao lanca ===== */
+let vozItens=[],recVoz=null,vozLancando=false;
+const semAcento=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const NUM_EXT={zero:0,um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,treze:13,catorze:14,quatorze:14,quinze:15,dezesseis:16,dezessete:17,dezoito:18,dezenove:19,vinte:20,trinta:30,quarenta:40,cinquenta:50,sessenta:60,setenta:70,oitenta:80,noventa:90,cem:100,cento:100,duzentos:200,duzentas:200,trezentos:300,trezentas:300,quatrocentos:400,quinhentos:500,quinhentas:500,seiscentos:600,seiscentas:600,setecentos:700,oitocentos:800,novecentos:900};
+function extensoParaNumero(t){ /* "cinquenta e seis reais" -> "56 reais"; "um churrasquinho" fica */
+ const tk=t.split(/(\s+)/);let out=[];
+ for(let i=0;i<tk.length;i++){const w=tk[i];
+  if(/^\s+$/.test(w)){out.push(w);continue}
+  const limpa=w.replace(/[^a-z]/g,'');
+  const ehNum=limpa in NUM_EXT||limpa==='mil';
+  const umArtigo=(limpa==='um'||limpa==='uma')&&!/^(reais|real|vezes)$/.test((tk[i+2]||'').replace(/[^a-z]/g,''));
+  if(!ehNum||umArtigo){out.push(w);continue}
+  let total=0,atual=0,j=i,usou=false;
+  while(j<tk.length){const wj=tk[j].replace(/[^a-z]/g,'');
+   if(wj==='e'&&usou){j+=2;continue}
+   if(wj==='mil'){atual=(atual||1)*1000;total+=atual;atual=0;usou=true;j+=2;continue}
+   if(wj in NUM_EXT){atual+=NUM_EXT[wj];usou=true;j+=2;continue}
+   break}
+  if(usou){out.push(String(total+atual));i=j-2}else out.push(w)}
+ return out.join('')}
+function limparDescricaoVoz(trecho){
+ let d=' '+trecho.trim()+' ';
+ d=d.replace(/\b(gastei|gastou|gastamos|comprei|comprou|compramos|coloquei|paguei|pagou|hoje|ontem)\b/gi,' ');
+ d=d.replace(/r\$\s*[\d.,]+/gi,' ').replace(/\b\d+(?:[.,]\d+)?\s*(reais|real)?\b/gi,' ');
+ d=d.replace(/\b(dividido|parcelado|em)\s+\d+\s*(vezes|x)\b/gi,' ').replace(/\b\d+\s*x\b/gi,' ');
+ d=d.replace(/\b(no|na|em|com|pelo|pela)?\s*(cart[aã]o de cr[eé]dito|cart[aã]o|cr[eé]dito|dinheiro|esp[eé]cie|pix|d[eé]bito)\b/gi,' ');
+ d=d.replace(/\b(no|na|em|do|da|de)?\s*(nubank|neon|bv|ita[uú]|magalu)\b/gi,' ');
+ d=d.replace(/\s+/g,' ').replace(/^[\s,.;:!?-]+|[\s,.;:!?-]+$/g,'')
+  .replace(/^(de|para|pra|no|na|em|com|um|uma|o|a)\s+/i,'').trim();
+ return d?d.charAt(0).toUpperCase()+d.slice(1):'Gasto'}
+function detectarGastosVoz(texto){
+ const bruto=String(texto||'').trim();if(!bruto)return[];
+ const gatilho=/(?:^|[.;\n]\s*|\s+)(gastei|gastou|gastamos|comprei|comprou|compramos|coloquei|paguei|pagou)\b/gi;
+ let cortes=[],m;while((m=gatilho.exec(bruto))!==null)cortes.push(m.index+(m[0].length-m[1].length));
+ let trechos;
+ if(!cortes.length)trechos=[bruto];
+ else{trechos=cortes.map((c,i)=>bruto.slice(c,cortes[i+1]!==undefined?cortes[i+1]:undefined).trim()).filter(Boolean);
+  const antes=bruto.slice(0,cortes[0]).trim();if(/^felipe$/i.test(antes))trechos[0]=antes+' '+trechos[0];else if(antes.length>3)trechos.unshift(antes)}
+ return trechos.map(trecho=>{
+  const t=extensoParaNumero(semAcento(trecho));
+  const avisos=[];
+  /* parcelas (antes do valor, pra nao confundir) */
+  let parcelas=1;const mp=t.match(/\b(?:dividido|parcelado|em)\s+(\d{1,2})\s*(?:vezes|x)\b/)||t.match(/\b(\d{1,2})\s*x\b/);
+  if(mp)parcelas=Math.min(12,Math.max(1,+mp[1]));
+  /* valor: r$/reais primeiro, senao ultimo numero que nao e parcela */
+  let valor=0;const semParc=t.replace(/\b(?:dividido|parcelado|em)\s+\d{1,2}\s*(?:vezes|x)\b/g,' ').replace(/\b\d{1,2}\s*x\b/g,' ');
+  const mReais=semParc.match(/r\$\s*([\d.]+(?:,\d{1,2})?)/)||semParc.match(/([\d.]+(?:,\d{1,2})?)\s*(?:reais|real)\b/);
+  if(mReais)valor=num(mReais[1]);
+  else{const nums=[...semParc.matchAll(/\b\d+(?:[.,]\d+)?\b/g)].map(x=>num(x[0])).filter(v=>v>0);
+   if(nums.length)valor=nums[nums.length-1]}
+  const mCent=t.match(/(\d{1,2})\s*centavos/);if(mCent&&valor===Math.floor(valor))valor+=+mCent[1]/100;
+  if(!valor)avisos.push('valor não detectado — digite');
+  /* pessoa, banco, forma */
+  const pessoa='Felipe';
+  const mb=t.match(/\b(nubank|neon|bv|itau|magalu)\b/);
+  const banco=mb?({nubank:'Nubank',neon:'Neon',bv:'BV',itau:'Itaú',magalu:'Magalu'})[mb[1]]:null;
+  let forma=null;
+  if(/cartao|credito/.test(t)||parcelas>1||(banco&&/dividido|parcelado/.test(t)))forma='credito';
+  else if(/dinheiro|especie/.test(t))forma='dinheiro';
+  else if(/\bpix\b|debito|\bconta\b/.test(t))forma='conta';
+  else if(banco)forma='credito';
+  if(!forma){forma='conta';avisos.push('forma não falada — confira')}
+  if(forma==='credito'&&!banco)avisos.push('banco do cartão não falado — confira');
+  /* tipo: compra x gasto diario x pagamento de conta com ocorrencia aberta */
+  let tipo='gasto',contaId=null;
+  if(/\bcomprei\b|\bcompras?\b/.test(t)&&!/gasolina|comida|churrasquinho/.test(t))tipo='compra';
+  if(/^(paguei|pagou)\b/.test(t)){
+   const kw=['internet','luz','agua','aluguel','carro'].find(k=>new RegExp('\\b'+k+'\\b').test(t));
+   if(kw){const c=(S.contas||[]).find(x=>semAcento(x.nome).includes(kw));
+    const oc=c&&S.dividas.filter(d=>d.contaId===c.id&&falta(d)>0).sort((a,b)=>a.venc.localeCompare(b.venc))[0];
+    if(c&&oc){tipo='conta-mensal';contaId=c.id;avisos.push('baixa em '+nomeConta(c)+' venc. '+fmtD(oc.venc)+' ('+R$(falta(oc))+')')}
+    else if(c)avisos.push(nomeConta(c)+' sem vencimento aberto — vai como gasto, confira')}}
+  /* conta de onde sai (so sugestao visivel na confirmacao) */
+  let contaIdx=S.saldos.findIndex(x=>x.n===pessoa+' • '+(banco||''));
+  if(contaIdx<0)contaIdx=S.saldos.findIndex(x=>x.n.startsWith(pessoa+' •'));
+  if(contaIdx<0)contaIdx=0;
+  return{descricao:limparDescricaoVoz(trecho),valor,tipo,pessoa,forma,banco:banco||'Nubank',
+   parcelas,contaIdx,contaId,aviso:avisos.join(' • '),trecho}})}
+function abrirVozGastos(){vozItens=[];abrirModal(`<h2>🎙️ Falar gastos</h2>
+<p class="sub">Fale tudo de uma vez, um gasto atrás do outro. Eu detecto cada um e mostro pra você <b>confirmar antes de lançar</b> — nada entra sem o seu sim.</p>
+<p class="sub">Ex.: “gastei no posto de gasolina no cartão Nubank 56 no crédito, gastei 650 de compras dividido 3 vezes no Nubank, coloquei 50 de gasolina do Uber em dinheiro…”</p>
+<div class="row"><button type="button" id="vozBtn" onclick="ouvirVozGastos()">🎙️ Falar</button>
+<button type="button" class="sec" onclick="detectarVozUI()">🔍 Detectar gastos</button></div>
+<p class="sub" id="vozStatus"></p>
+<label>O que foi falado (pode corrigir digitando)</label>
+<textarea id="vozTexto" rows="4" style="width:100%;padding:12px;border:1.5px solid #bcd4c7;border-radius:12px;font-size:16px" placeholder="Toque em 🎙️ Falar ou digite aqui…"></textarea>
+<div id="vozLista"></div>
+<div class="row" style="margin-top:16px"><button class="sec" onclick="fecharModal()">Cancelar</button></div>`)}
+function ouvirVozGastos(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const st=document.getElementById('vozStatus'),btn=document.getElementById('vozBtn');
+ if(!SR){if(st)st.textContent='⚠️ Este navegador não ouve voz — abra no Chrome ou digite os gastos.';return}
+ if(recVoz){try{recVoz.stop()}catch(e){}return}
+ const rec=new SR();recVoz=rec;rec.lang='pt-BR';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=3;
+ if(btn)btn.textContent='⏹️ Parar';if(st)st.textContent='🔴 Ouvindo… fale os gastos, um atrás do outro.';
+ rec.onresult=e=>{let final='',inter='';
+  for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];
+   if(r.isFinal){let melhor=r[0].transcript,mScore=-1;
+    for(let a=0;a<r.length;a++){const its=detectarGastosVoz(r[a].transcript);
+     const sc=its.length*10+its.filter(x=>x.valor>0).length;
+     if(sc>mScore){mScore=sc;melhor=r[a].transcript}}
+    final+=melhor+' '}
+   else inter+=r[0].transcript}
+  const ta=document.getElementById('vozTexto');
+  if(ta&&final)ta.value=(ta.value?ta.value.replace(/\s+$/,'')+' ':'')+final.trim();
+  if(st)st.textContent=inter?'🔴 '+inter:'🔴 Ouvindo… toque em Parar quando terminar.'};
+ rec.onerror=e=>{if(st)st.textContent='⚠️ Não consegui ouvir ('+(e.error||'erro')+'). Confira a permissão do microfone ou digite.'};
+ rec.onend=()=>{recVoz=null;const b=document.getElementById('vozBtn');if(b)b.textContent='🎙️ Falar';
+  const s=document.getElementById('vozStatus');if(s&&!/⚠️/.test(s.textContent))s.textContent='Pronto. Toque em 🔍 Detectar gastos.';
+  detectarVozUI()};
+ try{rec.start()}catch(e){recVoz=null;if(st)st.textContent='⚠️ Não consegui abrir o microfone. Digite os gastos.'}}
+function detectarVozUI(){
+ const ta=document.getElementById('vozTexto');vozItens=detectarGastosVoz(ta?ta.value:'');
+ const box=document.getElementById('vozLista');if(!box)return;
+ if(!vozItens.length){box.innerHTML='<p class="sub">⚠️ Não detectei nenhum gasto. Fale ou digite, ex.: “gastei 50 de gasolina em dinheiro”.</p>';return}
+ const tot=vozItens.reduce((a,x)=>a+x.valor,0);
+ box.innerHTML='<h3 style="margin:16px 0 4px">Confira antes de lançar ('+vozItens.length+')</h3>'
+ +'<p class="sub">Total falado: <b>'+R$(tot)+'</b>. Corrija o que precisar e desmarque o que não quiser.</p>'
+ +vozItens.map((x,i)=>`<div style="border:1.5px solid #bcd4c7;border-radius:14px;padding:12px;margin:10px 0">
+  <label style="display:flex;gap:8px;align-items:center;font-size:15px;margin:0"><input type="checkbox" id="vozOk${i}" checked style="width:22px;height:22px"> <b>${i+1}. ${esc(x.descricao)}</b> — ${R$(x.valor)}</label>
+  ${x.aviso?'<p class="sub" style="color:#92400e">⚠️ '+esc(x.aviso)+'</p>':''}
+  <label>Descrição</label><input id="vozDesc${i}" value="${esc(x.descricao)}">
+  <label>Valor (R$)</label><input id="vozVal${i}" inputmode="decimal" value="${x.valor?String(x.valor).replace('.',','):''}">
+  <div class="row"><div><label>Tipo</label><select id="vozTipo${i}">
+   <option value="gasto"${x.tipo==='gasto'?' selected':''}>💸 Gasto diário</option>
+   <option value="compra"${x.tipo==='compra'?' selected':''}>🛒 Compra</option>
+   ${x.tipo==='conta-mensal'?'<option value="conta-mensal" selected>🏠 Pagar conta mensal</option>':''}</select></div>
+  <div><label>Quem</label><select id="vozPessoa${i}"><option selected>Felipe</option></select></div></div>
+  <div class="row"><div><label>Como pagou</label><select id="vozForma${i}">
+   <option value="credito"${x.forma==='credito'?' selected':''}>💳 Crédito</option>
+   <option value="conta"${x.forma==='conta'?' selected':''}>💵 Conta/Pix (desconta saldo)</option>
+   <option value="dinheiro"${x.forma==='dinheiro'?' selected':''}>💵 Dinheiro fora das contas</option></select></div>
+  <div><label>Banco do cartão</label><select id="vozBanco${i}">${['Nubank','Neon','BV','Itaú','Magalu','Outro'].map(b=>'<option'+(b===x.banco?' selected':'')+'>'+b+'</option>').join('')}</select></div>
+  <div><label>Vezes</label><select id="vozParc${i}">${Array.from({length:12},(_,n)=>'<option value="'+(n+1)+'"'+(n+1===x.parcelas?' selected':'')+'>'+(n+1)+'x</option>').join('')}</select></div></div>
+  <label>Dia do vencimento do cartão (1 a 31, se for crédito)</label><input id="vozDiaVenc${i}" inputmode="numeric" placeholder="Ex.: 10 — fica guardado pra esse banco" value="${(S.cartoes&&S.cartoes[x.banco])||''}">
+  <label>Sai de qual conta (se for conta/Pix)</label><select id="vozConta${i}">
+   ${S.saldos.map((s,si)=>'<option value="'+si+'"'+(si===x.contaIdx?' selected':'')+'>'+esc(s.n)+' — saldo '+R$(s.s)+'</option>').join('')}
+   <option value="fora">💵 Fora das contas — não desconta saldo</option></select>
+  ${x.forma==='credito'?'<p class="sub">📅 1ª parcela cai em '+fmtD(vencimentoAutomatico(x.pessoa,x.banco).data)+' ('+x.pessoa+' • '+x.banco+')'+(x.parcelas>1?', '+x.parcelas+'x de '+parcelasCompra(x.valor,x.parcelas).map(v=>R$(v)).join(' / '):'')+'.</p>':''}
+ </div>`).join('')
+ +'<div class="row" style="margin-top:14px"><button class="sec" onclick="fecharModal()">Cancelar</button>'
+ +'<button onclick="lancarVozConfirmados()">✅ Lançar confirmados</button></div>'}
+function lancarVozConfirmados(){
+ if(vozLancando||!vozItens.length)return;
+ const campo=(id,padrao)=>{const el=document.getElementById(id);return el&&el.value!==''?el.value:padrao};
+ const itens=[];
+ for(let i=0;i<vozItens.length;i++){const x=vozItens[i];
+  const okEl=document.getElementById('vozOk'+i);if(okEl&&okEl.checked===false)continue;
+  const it={descricao:String(campo('vozDesc'+i,x.descricao)).trim(),
+   valor:num(campo('vozVal'+i,x.valor)),tipo:campo('vozTipo'+i,x.tipo),
+   pessoa:campo('vozPessoa'+i,x.pessoa),forma:campo('vozForma'+i,x.forma),
+   banco:campo('vozBanco'+i,x.banco),parcelas:Math.min(12,Math.max(1,+campo('vozParc'+i,x.parcelas)||1)),
+   conta:campo('vozConta'+i,x.contaIdx),contaId:x.contaId,diaVenc:campo('vozDiaVenc'+i,'')};
+  if(!it.descricao||!(it.valor>0))return toast('Confira o item '+(i+1)+': falta descrição ou valor');
+  itens.push(it)}
+ if(!itens.length)return toast('Nenhum gasto marcado pra lançar');
+ vozLancando=true;let total=0;
+ itens.forEach(it=>{total+=it.valor;
+  const conta=it.conta==='fora'?null:S.saldos[+it.conta];
+  const desconta=()=>{if(it.forma==='conta'&&conta){conta.s=Math.round((conta.s-it.valor)*100)/100;tocar(conta);return conta.n}return null};
+  if(it.tipo==='conta-mensal'&&it.contaId){
+   const oc=S.dividas.filter(d=>d.contaId===it.contaId&&falta(d)>0).sort((a,b)=>a.venc.localeCompare(b.venc))[0];
+   if(oc){const pago=Math.min(it.valor,falta(oc));oc.pago=Math.round(((oc.pago||0)+pago)*100)/100;tocar(oc);
+    const saiu=desconta();
+    S.ganhos.push({id:id(),tipo:'pagamento',valor:pago,data:hoje(),ts:Date.now(),
+     obs:oc.pessoa+' '+oc.banco+' • vence '+fmtD(oc.venc)+(saiu?' • saiu de '+saiu:' • fora das contas')+' • por voz'});return}}
+  if(it.forma==='credito'){
+   const dv=parseInt(it.diaVenc,10);if(dv>=1&&dv<=31){if(!S.cartoes)S.cartoes={};S.cartoes[it.banco]=dv}const venc=vencimentoAutomatico(it.pessoa,it.banco,hoje(),dv>=1&&dv<=31?dv:null).data,grupo=id();
+   parcelasCompra(it.valor,it.parcelas).forEach((valor,k)=>{S.dividas.push({id:id(),pessoa:it.pessoa,banco:it.banco,
+    venc:addMeses(venc,k),valor,pago:0,grupo,_ts:Date.now(),
+    obs:(it.tipo==='compra'?'🛒 compra: ':'💸 gasto diário: ')+it.descricao+(it.parcelas>1?' • parcela '+(k+1)+' de '+it.parcelas:'')})});
+   S.ganhos.push({id:id(),tipo:it.tipo==='compra'?'compra':'gasto',pessoa:it.pessoa,forma:'credito',
+    valor:it.valor,data:hoje(),ts:Date.now(),obs:it.descricao+' • crédito '+it.banco+(it.parcelas>1?' • '+it.parcelas+'x':'')+' • por voz'});return}
+  const saiu=desconta();
+  if(it.tipo==='compra')S.ganhos.push({id:id(),tipo:'compra',valor:it.valor,data:hoje(),ts:Date.now(),
+   obs:it.descricao+(saiu?' • à vista conta • '+saiu:' • à vista dinheiro fora das contas')+' • por voz'});
+  else S.ganhos.push({id:id(),tipo:'gasto',pessoa:it.pessoa,forma:saiu?'conta':'dinheiro',valor:it.valor,
+   data:hoje(),ts:Date.now(),obs:it.descricao+(saiu?' • conta • '+saiu:' • dinheiro fora das contas')+' • por voz'})});
+ vozLancando=false;vozItens=[];salvar();fecharModal();render();
+ toast('🎙️ '+itens.length+' lançamento(s) por voz: '+R$(total))}
+
 
 garantirContas();gerarOcorrenciasContas();render();puxar();ouvirNuvem();setInterval(puxar,15000);
 </script></body></html>
